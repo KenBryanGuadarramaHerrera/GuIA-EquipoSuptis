@@ -6,6 +6,10 @@
 	<string>YOUR_MAPBOX_TOKEN</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Your precise location is used to calculate turn-by-turn directions, show your location on the map, and help improve the map.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Atenea necesita acceso al micrófono para traducir conversaciones entre vendedores y turistas en tiempo real.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Atenea usa reconocimiento de voz para transcribir y traducir lo que dices al idioma del interlocutor.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
@@ -38,6 +42,8 @@
 		<string>_atenea-sos._udp</string>
 		<string>_atenea-rdr._tcp</string>
 		<string>_atenea-rdr._udp</string>
+		<string>_atenea-pay._tcp</string>
+		<string>_atenea-pay._udp</string>
 	</array>
 	<key>STRIPE_SECRET_KEY</key>
 	<string>YOUR_STRIPE_TEST_KEY</string>
