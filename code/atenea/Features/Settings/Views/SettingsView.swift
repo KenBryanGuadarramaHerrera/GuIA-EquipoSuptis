@@ -32,7 +32,7 @@ struct SettingsView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(LocalizedString("settings.title"))
                                 .font(.system(size: 28, weight: .bold, design: .rounded))
-                                .foregroundColor(Color.coppelDarkBlue)
+                                .foregroundColor(Color.sedecoInk)
 
                             Text(LocalizedString("settings.subtitle"))
                                 .font(.system(size: 13, weight: .medium))
@@ -104,7 +104,7 @@ struct SettingsView: View {
 
                                 Text(LanguageManager.availableLanguages[languageManager.currentLanguage] ?? "English")
                                     .font(.system(size: 15, weight: .semibold, design: .rounded))
-                                    .foregroundColor(Color.coppelDarkBlue)
+                                    .foregroundColor(Color.sedecoInk)
                             }
 
                             Spacer()
@@ -197,12 +197,12 @@ struct SettingsView: View {
 
                     Image(systemName: icon)
                         .font(.system(size: 14, weight: .semibold))
-                        .foregroundColor(Color.coppelBlue)
+                        .foregroundColor(Color.sedecoRed)
                 }
 
                 Text(title)
                     .font(.system(size: 16, weight: .bold, design: .rounded))
-                    .foregroundColor(Color.coppelDarkBlue)
+                    .foregroundColor(Color.sedecoInk)
 
                 Spacer()
             }
@@ -223,13 +223,13 @@ struct SettingsView: View {
 
                 Image(systemName: icon)
                     .font(.system(size: 14, weight: .semibold))
-                    .foregroundColor(Color.coppelBlue)
+                    .foregroundColor(Color.sedecoRed)
             }
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundColor(Color.coppelDarkBlue)
+                    .foregroundColor(Color.sedecoInk)
 
                 Text(subtitle)
                     .font(.system(size: 12, weight: .medium))
@@ -240,7 +240,7 @@ struct SettingsView: View {
 
             Toggle("", isOn: isOn)
                 .labelsHidden()
-                .tint(Color.coppelBlue)
+                .tint(Color.sedecoRed)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
@@ -260,7 +260,7 @@ struct SettingsView: View {
 
                 Text(value)
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundColor(Color.coppelDarkBlue)
+                    .foregroundColor(Color.sedecoInk)
             }
 
             Spacer()

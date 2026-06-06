@@ -2,7 +2,7 @@
 //  CoppelTypography.swift
 //  atenea
 //
-//  Coppel Typography System - Brand Toolkit 2024
+//  SEDECO Typography System - Secretaría de Desarrollo Económico, CDMX
 //  Primary: Reckless Neue (serif), Sharp Sans Display No. 2 (sans-serif), Monosten (monospace)
 //  Fallbacks: SF Pro (system), Helvetica Neue
 //

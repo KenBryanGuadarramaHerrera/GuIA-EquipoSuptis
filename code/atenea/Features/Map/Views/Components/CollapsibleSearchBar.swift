@@ -51,7 +51,7 @@ struct CollapsibleSearchBar: View {
                 }
             }
         }
-        .padding(.horizontal, isExpanded ? 0 : 16)
+        .padding(.trailing, 16)
         .padding(.leading, isExpanded ? 16 : 0)
         .padding(.top, 56)
         // La clave de la fluidez: Una respuesta rápida (0.35) y sin rebote excesivo (0.85)

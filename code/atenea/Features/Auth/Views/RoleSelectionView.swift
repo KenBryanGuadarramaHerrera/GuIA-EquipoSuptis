@@ -40,7 +40,7 @@ struct RoleSelectionView: View {
         }
         .navigationBarBackButtonHidden(true)
         .navigationDestination(isPresented: $showMerchantRegistration) {
-            MerchantRegistrationView(
+            MerchantOnboardingChatView(
                 isLoggedIn: $isLoggedIn,
                 userInfo: userInfo
             )
@@ -64,8 +64,8 @@ struct RoleSelectionView: View {
     private var backgroundGradient: some View {
         LinearGradient(
             gradient: Gradient(colors: [
-                Color.coppelBlue,
-                Color.coppelBlue.opacity(0.85)
+                Color.sedecoRed,
+                Color.sedecoRed.opacity(0.85)
             ]),
             startPoint: .topLeading,
             endPoint: .bottomTrailing

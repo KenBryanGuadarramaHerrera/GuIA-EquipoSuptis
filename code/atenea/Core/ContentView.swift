@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     @StateObject private var languageManager = LanguageManager.shared
-    @StateObject private var collectionManager = StickerCollectionManager.shared
+    // collectionManager removido (álbum quitado)
     @ObservedObject private var emergencyManager = EmergencyModeManager.shared
     @ObservedObject private var navigationStateManager = NavigationStateManager.shared
     @State private var menuState = MenuStateManager.shared
@@ -20,15 +20,12 @@ struct ContentView: View {
     @State private var currentUserName: String = UserDefaults.standard.string(forKey: "currentUserName") ?? LocalizedString("login.defaultUser")
     @State private var selectedTab = 0
     @State private var pendingMerchantPlace: SearchPlace? = nil
-    @State private var lastCollectedVenue: WorldCupVenue?
-    @State private var showCollectionAnimation = false
 
     // Estados para modales del menú
     @State private var showProfileView = false
     @State private var showSettingsView = false
     @State private var showFavoritesView = false
     @State private var showHelpView = false
-    @State private var showVenuesView = false
     @State private var showAccessibilityView = false
     @State private var showReputationView = false
     @State private var showSaleSheet = false
@@ -89,18 +86,6 @@ struct ContentView: View {
                                     CommunityView(selectedTab: $selectedTab)
                                         .environmentObject(languageManager)
                                         .background(Color(hex: "#F5F3F0").ignoresSafeArea())
-                                case 3:
-                                    StickerAlbumView(
-                                        selectedTab: $selectedTab,
-                                        collectionManager: collectionManager,
-                                        lastCollectedVenue: $lastCollectedVenue,
-                                        showCollectionAnimation: $showCollectionAnimation
-                                    )
-                                    .environmentObject(languageManager)
-                                    .background(Color(hex: "#F5F3F0").ignoresSafeArea())
-                                case 4:
-                                    MerchantStatsView()
-                                        .background(Color(hex: "#F5F3F0").ignoresSafeArea())
                                 default:
                                     HomeView(selectedTab: $selectedTab, pendingMerchantPlace: $pendingMerchantPlace)
                                         .environmentObject(languageManager)
@@ -149,9 +134,6 @@ struct ContentView: View {
                     .onHelp {
                         showHelpView = true
                     }
-                    .onShowVenues {
-                        showVenuesView = true
-                    }
                     .onAccessibility {
                         showAccessibilityView = true
                     }
@@ -178,11 +160,6 @@ struct ContentView: View {
                     }
                     .sheet(isPresented: $showReputationView) {
                         ReputationView()
-                    }
-                    .sheet(isPresented: $showVenuesView) {
-                        NavigationView {
-                            VenuesListView()
-                        }
                     }
                     .sheet(isPresented: $showSaleSheet) {
                         SaleFlowView()
@@ -223,22 +200,7 @@ struct ContentView: View {
     // MARK: - App Intent Request Handler
 
     /// Maneja las solicitudes provenientes de App Intents
-    private func handleAppIntentRequests() {
-        // Verificar si debe abrir el álbum
-        if UserDefaults.standard.bool(forKey: "shouldOpenAlbum") {
-            print("📖 [APP INTENT] Abriendo álbum desde shortcut")
-
-            // Limpiar flag primero
-            UserDefaults.standard.removeObject(forKey: "shouldOpenAlbum")
-
-            // Cambiar al tab del álbum (tab 2)
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-                withAnimation(.easeInOut(duration: 0.3)) {
-                    selectedTab = 2
-                }
-            }
-        }
-    }
+    private func handleAppIntentRequests() {}
 
     // MARK: - Handle Logout
 

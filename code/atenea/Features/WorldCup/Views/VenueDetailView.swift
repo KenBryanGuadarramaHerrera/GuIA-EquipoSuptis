@@ -31,7 +31,7 @@ struct VenueDetailView: View {
         GeometryReader { geometry in
             ZStack(alignment: .center) {
                 // Background overlay
-                Color.coppelDarkBlue.opacity(0.5)
+                Color.sedecoInk.opacity(0.5)
                     .ignoresSafeArea()
                     .contentShape(Rectangle())
                     .onTapGesture {
@@ -164,13 +164,13 @@ struct VenueDetailView: View {
                                             Text(LocalizedString("venue.howToGet"))
                                                 .font(.system(size: 15, weight: .bold, design: .rounded))
                                         }
-                                        .foregroundColor(Color.coppelDarkBlue)
+                                        .foregroundColor(Color.sedecoInk)
                                         .frame(maxWidth: 200)
                                         .padding(.horizontal, 24)
                                         .padding(.vertical, 12)
                                         .background(
                                             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                                .fill(Color.coppelYellow)
+                                                .fill(Color.sedecoGold)
                                         )
                                     }
                                     .padding(.top, 10)
@@ -193,11 +193,11 @@ struct VenueDetailView: View {
                                         HStack(spacing: 10) {
                                             Image(systemName: "soccerball.circle.fill")
                                                 .font(.system(size: 18))
-                                                .foregroundColor(Color.coppelBlue)
+                                                .foregroundColor(Color.sedecoRed)
 
                                             Text(LocalizedString("venue.matches"))
                                                 .font(.system(size: 13, weight: .bold, design: .rounded))
-                                                .foregroundColor(Color.coppelDarkBlue)
+                                                .foregroundColor(Color.sedecoInk)
 
                                             Text("\(venue.matches.count)")
                                                 .font(.system(size: 12, weight: .bold, design: .rounded))
@@ -206,7 +206,7 @@ struct VenueDetailView: View {
                                                 .padding(.vertical, 4)
                                                 .background(
                                                     Capsule()
-                                                        .fill(Color.coppelBlue)
+                                                        .fill(Color.sedecoRed)
                                                 )
 
                                             Spacer()
@@ -262,11 +262,11 @@ struct VenueDetailView: View {
                                         HStack(spacing: 10) {
                                             Image(systemName: "lightbulb.fill")
                                                 .font(.system(size: 18))
-                                                .foregroundColor(Color.coppelYellow)
+                                                .foregroundColor(Color.sedecoGold)
 
                                             Text(LocalizedString("venue.funFacts"))
                                                 .font(.system(size: 13, weight: .bold, design: .rounded))
-                                                .foregroundColor(Color.coppelDarkBlue)
+                                                .foregroundColor(Color.sedecoInk)
 
                                             Text("\(venue.funFacts.count)")
                                                 .font(.system(size: 12, weight: .bold, design: .rounded))
@@ -275,7 +275,7 @@ struct VenueDetailView: View {
                                                 .padding(.vertical, 4)
                                                 .background(
                                                     Capsule()
-                                                        .fill(Color.coppelBlue)
+                                                        .fill(Color.sedecoRed)
                                                 )
 
                                             Spacer()
@@ -341,7 +341,7 @@ struct VenueDetailView: View {
                                 Text(LocalizedString("venue.close"))
                                     .font(.system(size: 16, weight: .semibold, design: .rounded))
                             }
-                            .foregroundColor(Color.coppelDarkBlue)
+                            .foregroundColor(Color.sedecoInk)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
                             .background(Color.coppelBeige)
@@ -360,7 +360,7 @@ struct VenueDetailView: View {
                         RoundedRectangle(cornerRadius: 20, style: .continuous)
                             .stroke(Color.coppelBeige, lineWidth: 1)
                     )
-                    .shadow(color: Color.coppelDarkBlue.opacity(0.2), radius: 20, x: 0, y: 8)
+                    .shadow(color: Color.sedecoInk.opacity(0.2), radius: 20, x: 0, y: 8)
                 }
                 .frame(maxWidth: 380, maxHeight: 620)
                 .padding(.horizontal, 20)
@@ -384,7 +384,7 @@ struct CompactMatchCard: View {
             // Match number
             ZStack {
                 Circle()
-                    .fill(Color.coppelBlue)
+                    .fill(Color.sedecoRed)
                     .frame(width: 38, height: 38)
 
                 Text("\(index)")
@@ -395,17 +395,17 @@ struct CompactMatchCard: View {
             VStack(alignment: .leading, spacing: 5) {
                 Text(match.stage)
                     .font(.system(size: 10, weight: .bold, design: .monospaced))
-                    .foregroundColor(Color.coppelBlue)
+                    .foregroundColor(Color.sedecoRed)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
                     .background(
                         Capsule()
-                            .fill(Color.coppelBlue.opacity(0.10))
+                            .fill(Color.sedecoRed.opacity(0.10))
                     )
 
                 Text(match.date)
                     .font(.system(size: 13, weight: .semibold, design: .rounded))
-                    .foregroundColor(Color.coppelDarkBlue)
+                    .foregroundColor(Color.sedecoInk)
 
                 if match.time != "Por definir" {
                     Text(match.time)
@@ -432,7 +432,7 @@ struct CompactMatchCard: View {
                         .stroke(Color.coppelBeige, lineWidth: 1)
                 )
         )
-        .shadow(color: Color.coppelDarkBlue.opacity(0.06), radius: 4, x: 0, y: 2)
+        .shadow(color: Color.sedecoInk.opacity(0.06), radius: 4, x: 0, y: 2)
     }
 }
 
@@ -446,18 +446,18 @@ struct CompactFunFactCard: View {
         HStack(alignment: .top, spacing: 12) {
             ZStack {
                 Circle()
-                    .fill(Color.coppelYellow.opacity(0.2))
+                    .fill(Color.sedecoGold.opacity(0.2))
                     .frame(width: 32, height: 32)
 
                 Text("\(index)")
                     .font(.system(size: 13, weight: .bold))
-                    .foregroundColor(Color.coppelDarkBlue)
+                    .foregroundColor(Color.sedecoInk)
             }
             .padding(.top, 2)
 
             Text(fact)
                 .font(.system(size: 13, weight: .medium, design: .rounded))
-                .foregroundColor(Color.coppelDarkBlue)
+                .foregroundColor(Color.sedecoInk)
                 .fixedSize(horizontal: false, vertical: true)
                 .lineSpacing(3)
 
@@ -472,7 +472,7 @@ struct CompactFunFactCard: View {
                         .stroke(Color.coppelBeige, lineWidth: 1)
                 )
         )
-        .shadow(color: Color.coppelDarkBlue.opacity(0.06), radius: 4, x: 0, y: 2)
+        .shadow(color: Color.sedecoInk.opacity(0.06), radius: 4, x: 0, y: 2)
     }
 }
 

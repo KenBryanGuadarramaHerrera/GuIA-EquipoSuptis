@@ -15,7 +15,7 @@ class ClaudeAPIService: ObservableObject {
 
     private let apiKey: String
     private let apiURL = "https://api.anthropic.com/v1/messages"
-    private let model = "claude-sonnet-4-5-20250929"  // Modelo actualizado
+    private let model = "claude-sonnet-4-6"
 
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?

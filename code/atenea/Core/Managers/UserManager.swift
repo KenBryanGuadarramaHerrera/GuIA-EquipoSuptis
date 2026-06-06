@@ -49,60 +49,6 @@ class UserManager: ObservableObject {
             isVerified: true,
             trustLevel: .trusted
         ),
-        // Clientes nuevos
-        User(
-            email: "james@atenea.com",
-            name: "James",
-            role: .user,
-            accessibilityOption: .none,
-            age: "32",
-            country: "Estados Unidos",
-            phoneNumber: "+1 310 555 7890",
-            profileImage: nil
-        ),
-        User(
-            email: "sofia@atenea.com",
-            name: "Sofía",
-            role: .user,
-            accessibilityOption: .none,
-            age: "26",
-            country: "Argentina",
-            phoneNumber: "+54 11 4567 8901",
-            profileImage: nil
-        ),
-        User(
-            email: "carlos@atenea.com",
-            name: "Carlos",
-            role: .user,
-            accessibilityOption: .none,
-            age: "35",
-            country: "México",
-            phoneNumber: "+52 55 3344 5566",
-            profileImage: nil
-        ),
-        // Comerciantes nuevos
-        User(
-            email: "maria.elotes@atenea.com",
-            name: "María",
-            role: .merchant,
-            accessibilityOption: .none,
-            age: "38",
-            country: "México",
-            phoneNumber: "+52 55 6677 8899",
-            profileImage: nil,
-            isVerified: true,
-            trustLevel: .verified
-        ),
-        User(
-            email: "pepe.carnitas@atenea.com",
-            name: "Pepe",
-            role: .merchant,
-            accessibilityOption: .none,
-            age: "52",
-            country: "México",
-            phoneNumber: "+52 55 1122 3344",
-            profileImage: nil
-        )
     ]
 
     private var needsMerchantLink = false

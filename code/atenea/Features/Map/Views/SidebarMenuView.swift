@@ -49,7 +49,7 @@ struct SidebarMenuView: View {
     var body: some View {
         ZStack {
             // Fondo oscuro con animación de opacidad
-            Color.coppelDarkBlue.opacity(0.45)
+            Color.sedecoInk.opacity(0.45)
                 .ignoresSafeArea()
                 .onTapGesture {
                     closeSidebar()
@@ -144,11 +144,6 @@ struct SidebarMenuView: View {
 
                         elegantDivider()
 
-                        // Sección FIFA 2026
-                        fifa2026Section
-
-                        elegantDivider()
-
                         // Sección de Metro
                         metroLinesSection
 
@@ -182,7 +177,7 @@ struct SidebarMenuView: View {
                     topTrailingRadius: 0
                 )
             )
-            .shadow(color: Color.coppelDarkBlue.opacity(0.15), radius: 24, x: -8, y: 0)
+            .shadow(color: Color.sedecoInk.opacity(0.15), radius: 24, x: -8, y: 0)
                 .transition(.move(edge: .trailing))
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
@@ -197,7 +192,7 @@ struct SidebarMenuView: View {
         GeometryReader { geometry in
             ZStack {
                 // Coppel Blue solid background
-                Color.coppelBlue
+                Color.sedecoRed
 
                 // Contenido
                 HStack(spacing: 14) {
@@ -208,12 +203,12 @@ struct SidebarMenuView: View {
                             .frame(width: 56, height: 56)
                             .overlay(
                                 Circle()
-                                    .stroke(Color.coppelYellow, lineWidth: 2.5)
+                                    .stroke(Color.sedecoGold, lineWidth: 2.5)
                             )
 
                         Image(systemName: "person.fill")
                             .font(.system(size: 24, weight: .semibold))
-                            .foregroundColor(Color.coppelBlue)
+                            .foregroundColor(Color.sedecoRed)
                     }
 
                     // Información del usuario
@@ -245,17 +240,17 @@ struct SidebarMenuView: View {
             HStack(spacing: 12) {
                 ZStack {
                     Circle()
-                        .fill(Color.coppelBlue.opacity(0.08))
+                        .fill(Color.sedecoRed.opacity(0.08))
                         .frame(width: 38, height: 38)
 
                     Image(systemName: icon)
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(Color.coppelBlue)
+                        .foregroundColor(Color.sedecoRed)
                 }
 
                 Text(title)
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundColor(Color.coppelDarkBlue)
+                    .foregroundColor(Color.sedecoInk)
 
                 Spacer(minLength: 4)
 
@@ -268,7 +263,7 @@ struct SidebarMenuView: View {
             .background(
                 RoundedRectangle(cornerRadius: 14)
                     .fill(Color.white)
-                    .shadow(color: Color.coppelDarkBlue.opacity(0.06), radius: 8, x: 0, y: 2)
+                    .shadow(color: Color.sedecoInk.opacity(0.06), radius: 8, x: 0, y: 2)
             )
         }
         .buttonStyle(ModernButtonStyle())
@@ -293,17 +288,17 @@ struct SidebarMenuView: View {
                 HStack(spacing: 12) {
                     ZStack {
                         Circle()
-                            .fill(Color.coppelLightBlue.opacity(0.12))
+                            .fill(Color.sedecoRedLight.opacity(0.12))
                             .frame(width: 38, height: 38)
 
                         Image(systemName: "map.fill")
                             .font(.system(size: 16, weight: .semibold))
-                            .foregroundColor(Color.coppelLightBlue)
+                            .foregroundColor(Color.sedecoRedLight)
                     }
 
                     Text(L("menu.mapStyle"))
                         .font(.system(size: 15, weight: .semibold, design: .rounded))
-                        .foregroundColor(Color.coppelDarkBlue)
+                        .foregroundColor(Color.sedecoInk)
 
                     Spacer(minLength: 4)
 
@@ -316,7 +311,7 @@ struct SidebarMenuView: View {
                 .background(
                     RoundedRectangle(cornerRadius: 14)
                         .fill(Color.white)
-                        .shadow(color: Color.coppelDarkBlue.opacity(0.06), radius: 8, x: 0, y: 2)
+                        .shadow(color: Color.sedecoInk.opacity(0.06), radius: 8, x: 0, y: 2)
                 )
             }
             .buttonStyle(ModernButtonStyle())
@@ -363,35 +358,35 @@ struct SidebarMenuView: View {
         }) {
             HStack(spacing: 12) {
                 Circle()
-                    .fill(isSelected ? Color.coppelBlue : Color.clear)
+                    .fill(isSelected ? Color.sedecoRed : Color.clear)
                     .frame(width: 8, height: 8)
                     .overlay(
                         Circle()
-                            .stroke(Color.coppelBlue.opacity(0.3), lineWidth: 1.5)
+                            .stroke(Color.sedecoRed.opacity(0.3), lineWidth: 1.5)
                     )
 
                 Image(systemName: icon)
                     .font(.system(size: 14, weight: .medium))
-                    .foregroundColor(isSelected ? Color.coppelBlue : Color.coppelDarkGrey)
+                    .foregroundColor(isSelected ? Color.sedecoRed : Color.coppelDarkGrey)
                     .frame(width: 20)
 
                 Text(title)
                     .font(.system(size: 14, weight: isSelected ? .semibold : .medium, design: .rounded))
-                    .foregroundColor(isSelected ? Color.coppelBlue : Color.coppelDarkBlue)
+                    .foregroundColor(isSelected ? Color.sedecoRed : Color.sedecoInk)
 
                 Spacer()
 
                 if isSelected {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.system(size: 16))
-                        .foregroundColor(Color.coppelBlue)
+                        .foregroundColor(Color.sedecoRed)
                 }
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
             .background(
                 RoundedRectangle(cornerRadius: 12)
-                    .fill(isSelected ? Color.coppelBlue.opacity(0.06) : Color.coppelBeige.opacity(0.5))
+                    .fill(isSelected ? Color.sedecoRed.opacity(0.06) : Color.coppelBeige.opacity(0.5))
             )
         }
         .buttonStyle(ModernButtonStyle())
@@ -419,7 +414,7 @@ struct SidebarMenuView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(L("menu.language"))
                             .font(.system(size: 15, weight: .semibold, design: .rounded))
-                            .foregroundColor(Color.coppelDarkBlue)
+                            .foregroundColor(Color.sedecoInk)
 
                         Text(LanguageManager.availableLanguages[languageManager.currentLanguage] ?? "Español")
                             .font(.system(size: 12, weight: .medium))
@@ -437,7 +432,7 @@ struct SidebarMenuView: View {
                 .background(
                     RoundedRectangle(cornerRadius: 14)
                         .fill(Color.white)
-                        .shadow(color: Color.coppelDarkBlue.opacity(0.06), radius: 8, x: 0, y: 2)
+                        .shadow(color: Color.sedecoInk.opacity(0.06), radius: 8, x: 0, y: 2)
                 )
             }
             .buttonStyle(ModernButtonStyle())
@@ -454,35 +449,35 @@ struct SidebarMenuView: View {
                         }) {
                             HStack(spacing: 12) {
                                 Circle()
-                                    .fill(isSelected ? Color.coppelBlue : Color.clear)
+                                    .fill(isSelected ? Color.sedecoRed : Color.clear)
                                     .frame(width: 8, height: 8)
                                     .overlay(
                                         Circle()
-                                            .stroke(Color.coppelBlue.opacity(0.3), lineWidth: 1.5)
+                                            .stroke(Color.sedecoRed.opacity(0.3), lineWidth: 1.5)
                                     )
 
                                 Text(languageCode.uppercased())
                                     .font(.system(size: 13, weight: .bold, design: .monospaced))
-                                    .foregroundColor(isSelected ? Color.coppelBlue : Color.coppelDarkGrey)
+                                    .foregroundColor(isSelected ? Color.sedecoRed : Color.coppelDarkGrey)
                                     .frame(width: 24)
 
                                 Text(LanguageManager.availableLanguages[languageCode] ?? languageCode)
                                     .font(.system(size: 14, weight: isSelected ? .semibold : .medium, design: .rounded))
-                                    .foregroundColor(isSelected ? Color.coppelBlue : Color.coppelDarkBlue)
+                                    .foregroundColor(isSelected ? Color.sedecoRed : Color.sedecoInk)
 
                                 Spacer()
 
                                 if isSelected {
                                     Image(systemName: "checkmark.circle.fill")
                                         .font(.system(size: 16))
-                                        .foregroundColor(Color.coppelBlue)
+                                        .foregroundColor(Color.sedecoRed)
                                 }
                             }
                             .padding(.horizontal, 16)
                             .padding(.vertical, 10)
                             .background(
                                 RoundedRectangle(cornerRadius: 12)
-                                    .fill(isSelected ? Color.coppelBlue.opacity(0.06) : Color.coppelBeige.opacity(0.5))
+                                    .fill(isSelected ? Color.sedecoRed.opacity(0.06) : Color.coppelBeige.opacity(0.5))
                             )
                         }
                         .buttonStyle(ModernButtonStyle())
@@ -504,11 +499,11 @@ struct SidebarMenuView: View {
             HStack(spacing: 10) {
                 Image(systemName: "soccerball")
                     .font(.system(size: 16, weight: .bold))
-                    .foregroundColor(Color.coppelYellow)
+                    .foregroundColor(Color.sedecoGold)
 
                 Text("FIFA World Cup 2026")
                     .font(.system(size: 13, weight: .bold, design: .rounded))
-                    .foregroundColor(Color.coppelYellow)
+                    .foregroundColor(Color.sedecoGold)
 
                 Spacer(minLength: 4)
             }
@@ -516,7 +511,7 @@ struct SidebarMenuView: View {
             .padding(.vertical, 10)
             .background(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(Color.coppelDarkBlue)
+                    .fill(Color.sedecoInk)
             )
 
             VStack(spacing: 8) {
@@ -569,7 +564,7 @@ struct SidebarMenuView: View {
 
                 Text(title)
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundColor(Color.coppelDarkBlue)
+                    .foregroundColor(Color.sedecoInk)
 
                 Spacer(minLength: 4)
 
@@ -582,7 +577,7 @@ struct SidebarMenuView: View {
             .background(
                 RoundedRectangle(cornerRadius: 14)
                     .fill(Color.white)
-                    .shadow(color: Color.coppelDarkBlue.opacity(0.06), radius: 8, x: 0, y: 2)
+                    .shadow(color: Color.sedecoInk.opacity(0.06), radius: 8, x: 0, y: 2)
             )
         }
         .buttonStyle(ModernButtonStyle())
@@ -599,17 +594,17 @@ struct SidebarMenuView: View {
                 HStack(spacing: 12) {
                     ZStack {
                         Circle()
-                            .fill(Color.coppelBlue.opacity(0.12))
+                            .fill(Color.sedecoRed.opacity(0.12))
                             .frame(width: 38, height: 38)
 
                         Image(systemName: "tram.fill")
                             .font(.system(size: 16, weight: .semibold))
-                            .foregroundColor(Color.coppelBlue)
+                            .foregroundColor(Color.sedecoRed)
                     }
 
                     Text(L("menu.metroLines"))
                         .font(.system(size: 15, weight: .semibold, design: .rounded))
-                        .foregroundColor(Color.coppelDarkBlue)
+                        .foregroundColor(Color.sedecoInk)
 
                     Spacer(minLength: 4)
 
@@ -622,7 +617,7 @@ struct SidebarMenuView: View {
                 .background(
                     RoundedRectangle(cornerRadius: 14)
                         .fill(Color.white)
-                        .shadow(color: Color.coppelDarkBlue.opacity(0.06), radius: 8, x: 0, y: 2)
+                        .shadow(color: Color.sedecoInk.opacity(0.06), radius: 8, x: 0, y: 2)
                 )
             }
             .buttonStyle(ModernButtonStyle())
@@ -673,7 +668,7 @@ struct SidebarMenuView: View {
 
                 Text(String(format: L("menu.line"), number))
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundColor(Color.coppelDarkBlue)
+                    .foregroundColor(Color.sedecoInk)
 
                 Spacer(minLength: 4)
 
@@ -686,7 +681,7 @@ struct SidebarMenuView: View {
             .background(
                 RoundedRectangle(cornerRadius: 14)
                     .fill(Color.white)
-                    .shadow(color: Color.coppelDarkBlue.opacity(0.06), radius: 8, x: 0, y: 2)
+                    .shadow(color: Color.sedecoInk.opacity(0.06), radius: 8, x: 0, y: 2)
             )
         }
         .buttonStyle(ModernButtonStyle())
@@ -711,7 +706,7 @@ struct SidebarMenuView: View {
 
                 Text(L("menu.staffAccess"))
                     .font(.system(size: 15, weight: .bold, design: .rounded))
-                    .foregroundColor(Color.coppelDarkBlue)
+                    .foregroundColor(Color.sedecoInk)
 
                 Spacer(minLength: 4)
 
@@ -734,7 +729,7 @@ struct SidebarMenuView: View {
             .background(
                 RoundedRectangle(cornerRadius: 14)
                     .fill(Color.white)
-                    .shadow(color: Color.coppelDarkBlue.opacity(0.06), radius: 8, x: 0, y: 2)
+                    .shadow(color: Color.sedecoInk.opacity(0.06), radius: 8, x: 0, y: 2)
             )
         }
         .buttonStyle(ModernButtonStyle())

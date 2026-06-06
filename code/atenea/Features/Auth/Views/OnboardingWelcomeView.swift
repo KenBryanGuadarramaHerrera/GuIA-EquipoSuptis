@@ -64,9 +64,9 @@ struct OnboardingWelcomeView: View {
             // Primary gradient
             LinearGradient(
                 colors: [
-                    Color.coppelBlue,
-                    Color.coppelMediumBlue,
-                    Color.coppelDarkBlue
+                    Color.sedecoRed,
+                    Color.sedecoRedDark,
+                    Color.sedecoInk
                 ],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
@@ -81,7 +81,7 @@ struct OnboardingWelcomeView: View {
         ZStack {
             // Top-right yellow accent
             Circle()
-                .fill(Color.coppelYellow.opacity(0.12))
+                .fill(Color.sedecoGold.opacity(0.12))
                 .frame(width: UIScreen.main.bounds.width * 1.2)
                 .blur(radius: 100)
                 .offset(x: UIScreen.main.bounds.width * 0.4, y: -UIScreen.main.bounds.height * 0.3)
@@ -105,12 +105,12 @@ struct OnboardingWelcomeView: View {
                 .offset(x: -100, y: -250)
 
             Circle()
-                .fill(Color.coppelYellow.opacity(0.06))
+                .fill(Color.sedecoGold.opacity(0.06))
                 .frame(width: 180, height: 180)
                 .blur(radius: 2)
                 .overlay(
                     Circle()
-                        .stroke(Color.coppelYellow.opacity(0.12), lineWidth: 1)
+                        .stroke(Color.sedecoGold.opacity(0.12), lineWidth: 1)
                 )
                 .offset(x: 120, y: 350)
         }
@@ -156,10 +156,10 @@ struct OnboardingWelcomeView: View {
             ZStack {
                 // Background with rocket
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .fill(Color.coppelYellow)
+                    .fill(Color.sedecoGold)
                     .frame(width: 64, height: 64)
                     .shadow(
-                        color: Color.coppelYellow.opacity(0.4),
+                        color: Color.sedecoGold.opacity(0.4),
                         radius: 16,
                         x: 0,
                         y: 8
@@ -168,7 +168,7 @@ struct OnboardingWelcomeView: View {
                 // Rocket icon
                 Image(systemName: "rocket.fill")
                     .font(.system(size: 32, weight: .bold))
-                    .foregroundColor(.coppelBlue)
+                    .foregroundColor(.sedecoRed)
             }
 
             Spacer()
@@ -185,20 +185,20 @@ struct OnboardingWelcomeView: View {
                 HStack(spacing: 10) {
                     Image(systemName: "touchid")
                         .font(.system(size: 22, weight: .bold))
-                        .foregroundColor(.coppelBlue)
+                        .foregroundColor(.sedecoRed)
 
                     Text(LocalizedString("welcome.enter"))
                         .font(.system(size: 18, weight: .black))
-                        .foregroundColor(.coppelBlue)
+                        .foregroundColor(.sedecoRed)
                         .tracking(-0.3)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 20)
                 .background(
                     RoundedRectangle(cornerRadius: CoppelTheme.CornerRadius.full, style: .continuous)
-                        .fill(Color.coppelYellow)
+                        .fill(Color.sedecoGold)
                         .shadow(
-                            color: Color.coppelYellow.opacity(0.4),
+                            color: Color.sedecoGold.opacity(0.4),
                             radius: 20,
                             x: 0,
                             y: 10
@@ -231,7 +231,7 @@ struct OnboardingWelcomeView: View {
                 y: CGFloat.random(in: 0...UIScreen.main.bounds.height),
                 size: CGFloat.random(in: 20...50),
                 opacity: Double.random(in: 0.1...0.25),
-                color: [Color.coppelYellow, Color.white, Color.coppelLightBlue].randomElement() ?? .white,
+                color: [Color.sedecoGold, Color.white, Color.sedecoRedLight].randomElement() ?? .white,
                 delay: Double.random(in: 0...2)
             )
         }

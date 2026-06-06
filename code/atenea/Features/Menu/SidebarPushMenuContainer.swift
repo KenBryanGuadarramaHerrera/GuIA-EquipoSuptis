@@ -50,7 +50,7 @@ struct SidebarPushMenuContainer<Content: View>: View {
                     if selectedTab == 1 && !menuStateManager.showMenu {
                         Color.clear
                     } else {
-                        Color(hex: "#F5F3F0")
+                        Color(hex: "#F9F4F5")
                     }
                 }
                 .ignoresSafeArea()
@@ -107,9 +107,9 @@ struct SidebarPushMenuContainer<Content: View>: View {
             // Fondo azul Coppel con gradiente suave
             LinearGradient(
                 gradient: Gradient(colors: [
-                    Color.coppelBlue,
-                    Color.coppelMediumBlue,
-                    Color.coppelDarkBlue
+                    Color.sedecoRed,
+                    Color.sedecoRedDark,
+                    Color.sedecoInk
                 ]),
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
@@ -137,16 +137,6 @@ struct SidebarPushMenuContainer<Content: View>: View {
                 // Opciones del menú
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 18) {
-                        // Sección FIFA World Cup
-                        menuDivider()
-
-                        menuSectionTitle("FIFA World Cup 2026™")
-
-                        menuItem(icon: "location.fill", title: LocalizedString("sidebar.venues")) {
-                            onShowVenues?()
-                            closeMenu()
-                        }
-
                         // Sección de configuración
                         menuDivider()
 

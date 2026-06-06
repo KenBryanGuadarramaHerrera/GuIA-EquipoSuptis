@@ -72,8 +72,8 @@
 		2640EF3C2EB69D9C0015FAA7 /* WidgetAteneaExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WidgetAteneaExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		2640EF3D2EB69D9C0015FAA7 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
 		2640EF3F2EB69D9C0015FAA7 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
+		26AA00012EF7000000000001 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 		26FE60A62EAD9B62003960DC /* atenea.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = atenea.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		26AA00012EF7000000000001 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Secrets.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -177,6 +177,7 @@
 				26214D222EB9CF1B0050472A /* watchAtenea Watch App */,
 				260944862EADA44500574282 /* Frameworks */,
 				26FE60A72EAD9B62003960DC /* Products */,
+				AADCF6A82FD49D8600A394A4 /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -190,6 +191,14 @@
 				26214D1E2EB9CF1B0050472A /* watchAtenea Watch App.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		AADCF6A82FD49D8600A394A4 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				26AA00012EF7000000000001 /* Secrets.xcconfig */,
+			);
+			name = "Recovered References";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -624,7 +633,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = QF2R75VM2Y;
+				DEVELOPMENT_TEAM = QYUV8U45UV;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -666,7 +675,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = QF2R75VM2Y;
+				DEVELOPMENT_TEAM = QYUV8U45UV;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -831,7 +840,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = QF2R75VM2Y;
+				DEVELOPMENT_TEAM = QYUV8U45UV;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
@@ -879,7 +888,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = QF2R75VM2Y;
+				DEVELOPMENT_TEAM = QYUV8U45UV;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;

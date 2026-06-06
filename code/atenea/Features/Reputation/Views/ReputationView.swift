@@ -40,9 +40,9 @@ enum ReputationLevel: Int, CaseIterable {
         switch self {
         case .novato: return .gray
         case .explorador: return .green
-        case .conocedor: return .coppelBlue
+        case .conocedor: return .sedecoRed
         case .experto: return .purple
-        case .leyenda: return .coppelYellow
+        case .leyenda: return .sedecoGold
         }
     }
 
@@ -93,11 +93,11 @@ struct ReputationView: View {
 
     private let badges: [ReputationBadge] = [
         ReputationBadge(name: "Primera reseña", description: "Escribiste tu primera recomendación", icon: "pencil.circle.fill", color: .green, earnedDate: Calendar.current.date(byAdding: .day, value: -30, to: Date())),
-        ReputationBadge(name: "Guía local", description: "5 recomendaciones útiles en tu zona", icon: "map.circle.fill", color: .coppelBlue, earnedDate: Calendar.current.date(byAdding: .day, value: -12, to: Date())),
+        ReputationBadge(name: "Guía local", description: "5 recomendaciones útiles en tu zona", icon: "map.circle.fill", color: .sedecoRed, earnedDate: Calendar.current.date(byAdding: .day, value: -12, to: Date())),
         ReputationBadge(name: "Foodie", description: "10 reseñas de comida callejera", icon: "fork.knife.circle.fill", color: .orange, earnedDate: Calendar.current.date(byAdding: .day, value: -5, to: Date())),
-        ReputationBadge(name: "Explorador FIFA", description: "Visitaste 5 sedes del Mundial", icon: "soccerball", color: .coppelYellow, earnedDate: Calendar.current.date(byAdding: .day, value: -2, to: Date())),
+        ReputationBadge(name: "Explorador FIFA", description: "Visitaste 5 sedes del Mundial", icon: "soccerball", color: .sedecoGold, earnedDate: Calendar.current.date(byAdding: .day, value: -2, to: Date())),
         ReputationBadge(name: "Influencer", description: "50 personas siguieron tu recomendación", icon: "person.3.fill", color: .purple, earnedDate: nil),
-        ReputationBadge(name: "Leyenda urbana", description: "Alcanza el nivel Leyenda", icon: "trophy.fill", color: .coppelYellow, earnedDate: nil),
+        ReputationBadge(name: "Leyenda urbana", description: "Alcanza el nivel Leyenda", icon: "trophy.fill", color: .sedecoGold, earnedDate: nil),
     ]
 
     private let recentActivity: [ReputationActivity] = [
@@ -119,7 +119,7 @@ struct ReputationView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 32)
             }
-            .background(Color(hex: "#F5F3F0").ignoresSafeArea())
+            .background(Color(hex: "#F9F4F5").ignoresSafeArea())
             .navigationTitle("Reconocimientos")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
@@ -282,12 +282,12 @@ struct ReputationView: View {
                     HStack(spacing: 14) {
                         ZStack {
                             Circle()
-                                .fill(Color.coppelBlue.opacity(0.12))
+                                .fill(Color.sedecoRed.opacity(0.12))
                                 .frame(width: 40, height: 40)
 
                             Image(systemName: activity.icon)
                                 .font(.system(size: 16, weight: .semibold))
-                                .foregroundColor(.coppelBlue)
+                                .foregroundColor(.sedecoRed)
                         }
 
                         VStack(alignment: .leading, spacing: 2) {

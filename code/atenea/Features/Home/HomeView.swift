@@ -496,9 +496,6 @@ struct CustomerHomeView: View {
                         // Grid 2×2 de acciones
                         customerActionsGrid
 
-                        // Mundial
-                        worldCupEventCard
-
                         Spacer(minLength: 100)
                     }
                     .padding(.horizontal, 16)

@@ -101,7 +101,6 @@ struct MainMapView: View {
     @State private var showFavoritesView = false
     @State private var showHelpView = false
 
-    // World Cup celebration
     @State private var isWorldCupToday = false
     @State private var confettiCounter = 0
 
@@ -543,82 +542,82 @@ struct MainMapView: View {
 
                 // Botones normales (ocultar en modo emergencia)
                 if !emergencyManager.isEmergencyActive {
-                    HStack(spacing: 16) {
-                        // Botón de emergencia
-                        Button(action: {
-                            showEmergencyModal = true
-                        }) {
-                            ZStack {
-                                Circle()
-                                    .fill(Color.red)
-                                    .frame(width: 50, height: 50)
-                                    .shadow(color: Color.red.opacity(0.4), radius: 8, x: 0, y: 4)
+                    HStack {
+                        Spacer()
+                        VStack(spacing: 12) {
+                            // Botón de emergencia
+                            Button(action: {
+                                showEmergencyModal = true
+                            }) {
+                                ZStack {
+                                    Circle()
+                                        .fill(Color.red)
+                                        .frame(width: 50, height: 50)
+                                        .shadow(color: Color.red.opacity(0.4), radius: 8, x: 0, y: 4)
 
-                                Image(systemName: "exclamationmark.triangle.fill")
-                                    .font(.system(size: CGFloat(22)))
-                                    .foregroundColor(.white)
+                                    Image(systemName: "exclamationmark.triangle.fill")
+                                        .font(.system(size: CGFloat(22)))
+                                        .foregroundColor(.white)
+                                }
+                            }
+                            .transition(.move(edge: .trailing).combined(with: .opacity))
+
+                            // Botón de configurar ruta (solo comerciantes)
+                            if let user = userManager.currentUser, user.isMerchant {
+                                Button(action: {
+                                    if let profile = merchantManager.currentMerchantProfile,
+                                       let route = profile.route {
+                                        configRouteWaypoints = route.sortedWaypoints
+                                    } else {
+                                        configRouteWaypoints = nil
+                                    }
+                                    configBusinessLocation = nil
+                                    showRouteConfigurator = true
+                                }) {
+                                    ZStack {
+                                        Circle()
+                                            .fill(Color.blue)
+                                            .frame(width: 50, height: 50)
+                                            .shadow(color: Color.blue.opacity(0.4), radius: 8, x: 0, y: 4)
+
+                                        Image(systemName: "point.topleft.down.to.point.bottomright.curvepath.fill")
+                                            .font(.system(size: 20))
+                                            .foregroundColor(.white)
+                                    }
+                                }
+                            }
+
+                            // Botón de ubicación
+                            Button(action: {
+                                if let userLocation = locationManager.currentLocation {
+                                    isARNavigationMode = false
+                                    searchMarkers = []
+                                    selectedChipId = nil
+                                    cameraCenter = userLocation
+                                    cameraZoom = 16.0
+                                    cameraPitch = 0
+                                    shouldFollowUser = true
+
+                                    currentLocationText = getLocationName(for: userLocation)
+                                    showLocationBanner = true
+                                }
+                            }) {
+                                ZStack {
+                                    Circle()
+                                        .fill(Color.white)
+                                        .frame(width: 50, height: 50)
+                                        .shadow(color: Color.black.opacity(0.2), radius: 8, x: 0, y: 4)
+
+                                    Image(systemName: "location.fill")
+                                        .font(.system(size: CGFloat(22)))
+                                        .foregroundColor(.blue)
+                                }
                             }
                         }
-                        .transition(.move(edge: .leading).combined(with: .opacity))
-
-                    // Botón de ubicación
-                    Button(action: {
-                        if let userLocation = locationManager.currentLocation {
-                            isARNavigationMode = false
-                            shouldFollowUser = true
-                            searchMarkers = []
-                            cameraCenter = nil
-                            selectedChipId = nil
-                            centerOnLocation.toggle()
-                            print("📍 Centrando mapa en ubicación actual y activando seguimiento")
-                            print("🔓 Modo navegación AR desactivado")
-
-                            currentLocationText = getLocationName(for: userLocation)
-                            showLocationBanner = true
-                            print("📍 Banner de ubicación mostrado: \(currentLocationText)")
-                        }
-                    }) {
-                        ZStack {
-                            Circle()
-                                .fill(Color.white)
-                                .frame(width: 50, height: 50)
-                                .shadow(color: Color.black.opacity(0.2), radius: 8, x: 0, y: 4)
-
-                            Image(systemName: "location.fill")
-                                .font(.system(size: CGFloat(22)))
-                                .foregroundColor(.blue)
-                        }
+                        .padding(.trailing, 16)
                     }
-
-                    // Botón de configurar ruta (solo comerciantes)
-                    if let user = userManager.currentUser, user.isMerchant {
-                        Button(action: {
-                            if let profile = merchantManager.currentMerchantProfile,
-                               let route = profile.route {
-                                configRouteWaypoints = route.sortedWaypoints
-                            } else {
-                                configRouteWaypoints = nil
-                            }
-                            configBusinessLocation = nil
-                            showRouteConfigurator = true
-                        }) {
-                            ZStack {
-                                Circle()
-                                    .fill(Color.blue)
-                                    .frame(width: 50, height: 50)
-                                    .shadow(color: Color.blue.opacity(0.4), radius: 8, x: 0, y: 4)
-
-                                Image(systemName: "point.topleft.down.to.point.bottomright.curvepath.fill")
-                                    .font(.system(size: 20))
-                                    .foregroundColor(.white)
-                            }
-                        }
-                    }
-
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.bottom, locationButtonOffset)
-                .animation(.spring(response: 0.35, dampingFraction: 0.8), value: menuState.showMenu)
+                    .padding(.bottom, locationButtonOffset)
+                    .animation(.spring(response: 0.35, dampingFraction: 0.8), value: menuState.showMenu)
                 }
             }
 
@@ -1193,7 +1192,7 @@ struct MainMapView: View {
                 mapStyle: selectedMapStyle,
                 centerOnLocation: $centerOnLocation,
                 searchMarkers: allMapMarkers,
-                venueMarkers: showVenueMarkers ? WorldCupVenue.allVenues : [],
+                venueMarkers: [],
                 merchantMarkers: merchantManager.merchants.filter { merchant in
                     guard merchant.isActive, let loc = merchant.currentLocation, let userLoc = locationManager.currentLocation else { return false }
                     return MerchantManager.haversineDistance(lat1: userLoc.latitude, lon1: userLoc.longitude, lat2: loc.latitude, lon2: loc.longitude) <= 5000
@@ -1243,7 +1242,7 @@ struct MainMapView: View {
 
     @ViewBuilder
     private var searchBarView: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .trailing, spacing: 8) {
             // Nuevo buscador desplegable
             CollapsibleSearchBar(
                 searchViewModel: searchViewModel,
@@ -3047,8 +3046,8 @@ struct MapboxMainMapView: UIViewRepresentable {
         var currentTransportMode: TransportMode = .driving
         var currentShouldFollowUser: Bool = false
         var currentIsEmergencyActive: Bool = false
-        var currentCameraCenter: CLLocationCoordinate2D? = CLLocationCoordinate2D(latitude: 10, longitude: -85)
-        var currentCameraZoom: CGFloat = 2.5
+        var currentCameraCenter: CLLocationCoordinate2D? = CLLocationCoordinate2D(latitude: 20.0, longitude: -100.0)
+        var currentCameraZoom: CGFloat = 1.0
         var currentCameraPitch: Double = 0
         var emergencyPulseView: UIView?
         var emergencyPulseTimer: Timer?

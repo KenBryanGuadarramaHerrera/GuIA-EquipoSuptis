@@ -141,9 +141,9 @@ struct RegisterView: View {
     private var backgroundGradient: some View {
         LinearGradient(
             colors: [
-                Color.coppelBlue.opacity(0.05),
+                Color.sedecoRed.opacity(0.05),
                 Color.white,
-                Color.coppelYellow.opacity(0.03)
+                Color.sedecoGold.opacity(0.03)
             ],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
@@ -155,13 +155,13 @@ struct RegisterView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(LocalizedString("register.subtitle"))
                 .font(.coppelBody)
-                .foregroundStyle(Color.coppelDarkBlue.opacity(0.6))
+                .foregroundStyle(Color.sedecoInk.opacity(0.6))
 
             Text(LocalizedString("register.title"))
                 .font(.coppelHeadline)
                 .foregroundStyle(
                     LinearGradient(
-                        colors: [.coppelBlue, .coppelLightBlue],
+                        colors: [.sedecoRed, .sedecoRedLight],
                         startPoint: .leading,
                         endPoint: .trailing
                     )
@@ -179,7 +179,7 @@ struct RegisterView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(label)
                 .font(.coppelCaption)
-                .foregroundStyle(Color.coppelDarkBlue.opacity(0.6))
+                .foregroundStyle(Color.sedecoInk.opacity(0.6))
 
             TextField(placeholder, text: text)
                 .textFieldStyle(PlainTextFieldStyle())
@@ -207,7 +207,7 @@ struct RegisterView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(LocalizedString("register.age"))
                 .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(Color.coppelDarkBlue.opacity(0.6))
+                .foregroundStyle(Color.sedecoInk.opacity(0.6))
 
             Button(action: {
                 withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
@@ -221,13 +221,13 @@ struct RegisterView: View {
                 HStack {
                     Text(age.isEmpty ? LocalizedString("register.agePlaceholder") : age)
                         .font(.system(size: 16))
-                        .foregroundStyle(age.isEmpty ? Color.coppelDarkBlue.opacity(0.6) : .primary)
+                        .foregroundStyle(age.isEmpty ? Color.sedecoInk.opacity(0.6) : .primary)
 
                     Spacer()
 
                     Image(systemName: showingAgePicker ? "chevron.up" : "chevron.down")
                         .font(.system(size: 14))
-                        .foregroundStyle(Color.coppelDarkBlue.opacity(0.6))
+                        .foregroundStyle(Color.sedecoInk.opacity(0.6))
                 }
                 .padding()
                 .background(
@@ -237,7 +237,7 @@ struct RegisterView: View {
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .stroke(Color.coppelDarkBlue.opacity(0.1), lineWidth: 1)
+                        .stroke(Color.sedecoInk.opacity(0.1), lineWidth: 1)
                 )
             }
 
@@ -269,7 +269,7 @@ struct RegisterView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(LocalizedString("register.origin"))
                 .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(Color.coppelDarkBlue.opacity(0.6))
+                .foregroundStyle(Color.sedecoInk.opacity(0.6))
 
             Button(action: {
                 withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
@@ -289,7 +289,7 @@ struct RegisterView: View {
 
                     Image(systemName: showingCountryPicker ? "chevron.up" : "chevron.down")
                         .font(.system(size: 14))
-                        .foregroundStyle(Color.coppelDarkBlue.opacity(0.6))
+                        .foregroundStyle(Color.sedecoInk.opacity(0.6))
                 }
                 .padding()
                 .background(
@@ -299,7 +299,7 @@ struct RegisterView: View {
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .stroke(Color.coppelDarkBlue.opacity(0.1), lineWidth: 1)
+                        .stroke(Color.sedecoInk.opacity(0.1), lineWidth: 1)
                 )
             }
 
@@ -332,7 +332,7 @@ struct RegisterView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(LocalizedString("register.accessibility"))
                 .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(Color.coppelDarkBlue.opacity(0.6))
+                .foregroundStyle(Color.sedecoInk.opacity(0.6))
 
             Button(action: {
                 withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
@@ -348,7 +348,7 @@ struct RegisterView: View {
                         .font(.system(size: 18))
                         .foregroundStyle(
                             LinearGradient(
-                                colors: [.coppelBlue, .coppelLightBlue],
+                                colors: [.sedecoRed, .sedecoRedLight],
                                 startPoint: .leading,
                                 endPoint: .trailing
                             )
@@ -362,7 +362,7 @@ struct RegisterView: View {
 
                     Image(systemName: showingAccessibilityPicker ? "chevron.up" : "chevron.down")
                         .font(.system(size: 14))
-                        .foregroundStyle(Color.coppelDarkBlue.opacity(0.6))
+                        .foregroundStyle(Color.sedecoInk.opacity(0.6))
                 }
                 .padding()
                 .background(
@@ -372,7 +372,7 @@ struct RegisterView: View {
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .stroke(Color.coppelDarkBlue.opacity(0.1), lineWidth: 1)
+                        .stroke(Color.sedecoInk.opacity(0.1), lineWidth: 1)
                 )
             }
 
@@ -421,7 +421,7 @@ struct RegisterView: View {
                 Group {
                     if canCreateAccount {
                         LinearGradient(
-                            gradient: Gradient(colors: [.coppelBlue, .coppelLightBlue]),
+                            gradient: Gradient(colors: [.sedecoRed, .sedecoRedLight]),
                             startPoint: .leading,
                             endPoint: .trailing
                         )
@@ -437,7 +437,7 @@ struct RegisterView: View {
             )
             .clipShape(RoundedRectangle(cornerRadius: CoppelTheme.CornerRadius.lg, style: .continuous))
             .shadow(
-                color: canCreateAccount ? Color.coppelBlue.opacity(0.4) : Color.clear,
+                color: canCreateAccount ? Color.sedecoRed.opacity(0.4) : Color.clear,
                 radius: 12,
                 x: 0,
                 y: 6
@@ -452,7 +452,7 @@ struct RegisterView: View {
         HStack(spacing: 4) {
             Text(LocalizedString("register.alreadyHaveAccount"))
                 .font(.system(size: 15))
-                .foregroundStyle(Color.coppelDarkBlue.opacity(0.6))
+                .foregroundStyle(Color.sedecoInk.opacity(0.6))
 
             Button(action: {
                 dismiss()
@@ -461,7 +461,7 @@ struct RegisterView: View {
                     .font(.coppelCTA)
                     .foregroundStyle(
                         LinearGradient(
-                            colors: [.coppelBlue, .coppelLightBlue],
+                            colors: [.sedecoRed, .sedecoRedLight],
                             startPoint: .leading,
                             endPoint: .trailing
                         )

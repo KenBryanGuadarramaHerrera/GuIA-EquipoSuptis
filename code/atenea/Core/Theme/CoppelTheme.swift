@@ -2,13 +2,16 @@
 //  CoppelTheme.swift
 //  atenea
 //
-//  Coppel Brand Theme - Complete Design System
-//  Based on Coppel Brand Toolkit 2024
+//  SEDECO Brand Theme - Complete Design System
+//  Secretaría de Desarrollo Económico, CDMX
 //
 
 import SwiftUI
 
-/// Main theme configuration for the Atenea app with Coppel branding
+/// SEDECO theme alias for backward compatibility
+typealias SEDECOTheme = CoppelTheme
+
+/// Main theme configuration for the Atenea app with SEDECO branding
 struct CoppelTheme {
 
     // MARK: - Spacing
@@ -110,7 +113,7 @@ struct CoppelPrimaryButtonStyle: ButtonStyle {
             .padding(.vertical, CoppelTheme.Spacing.md)
             .background(
                 RoundedRectangle(cornerRadius: CoppelTheme.CornerRadius.lg)
-                    .fill(Color.coppelBlue)
+                    .fill(Color.sedecoRed)
             )
             .scaleEffect(CGFloat(configuration.isPressed ? 0.95 : 1.0))
             .animation(.easeInOut(duration: 0.2), value: configuration.isPressed)
@@ -121,12 +124,12 @@ struct CoppelSecondaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.coppelCTA)
-            .foregroundColor(.coppelBlue)
+            .foregroundColor(.sedecoRed)
             .padding(.horizontal, CoppelTheme.Spacing.lg)
             .padding(.vertical, CoppelTheme.Spacing.md)
             .background(
                 RoundedRectangle(cornerRadius: CoppelTheme.CornerRadius.lg)
-                    .stroke(Color.coppelBlue, lineWidth: 2)
+                    .stroke(Color.sedecoRed, lineWidth: 2)
             )
             .scaleEffect(CGFloat(configuration.isPressed ? 0.95 : 1.0))
             .animation(.easeInOut(duration: 0.2), value: configuration.isPressed)
@@ -137,12 +140,12 @@ struct CoppelAccentButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.coppelCTA)
-            .foregroundColor(.coppelDarkBlue)
+            .foregroundColor(.sedecoInk)
             .padding(.horizontal, CoppelTheme.Spacing.lg)
             .padding(.vertical, CoppelTheme.Spacing.md)
             .background(
                 RoundedRectangle(cornerRadius: CoppelTheme.CornerRadius.lg)
-                    .fill(Color.coppelYellow)
+                    .fill(Color.sedecoGold)
             )
             .scaleEffect(CGFloat(configuration.isPressed ? 0.95 : 1.0))
             .animation(.easeInOut(duration: 0.2), value: configuration.isPressed)
@@ -217,7 +220,7 @@ struct CoppelNavigationBarModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(Color.coppelBlue, for: .navigationBar)
+            .toolbarBackground(Color.sedecoRed, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
     }
@@ -238,9 +241,9 @@ extension Color {
         case "comerciante", "merchant":
             return Color.coppelOrange
         case "cliente", "customer":
-            return Color.coppelLightBlue
+            return Color.sedecoRedLight
         case "administrador", "admin":
-            return Color.coppelDarkBlue
+            return Color.sedecoInk
         default:
             return Color.coppelGrey
         }

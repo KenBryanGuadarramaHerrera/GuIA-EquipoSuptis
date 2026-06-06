@@ -35,7 +35,7 @@ struct FavoritesView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(LocalizedString("favorites.title"))
                                 .font(.system(size: 28, weight: .bold, design: .rounded))
-                                .foregroundColor(Color.coppelDarkBlue)
+                                .foregroundColor(Color.sedecoInk)
 
                             Text(String(format: LocalizedString("favorites.savedCount"), favorites.count))
                                 .font(.system(size: 13, weight: .medium))
@@ -85,7 +85,7 @@ struct FavoritesView: View {
             VStack(spacing: 8) {
                 Text(LocalizedString("favorites.empty"))
                     .font(.system(size: 22, weight: .bold, design: .rounded))
-                    .foregroundColor(Color.coppelDarkBlue)
+                    .foregroundColor(Color.sedecoInk)
 
                 Text(LocalizedString("favorites.emptyDesc"))
                     .font(.system(size: 14, weight: .medium))
@@ -106,7 +106,7 @@ struct FavoritesView: View {
                 .padding(.vertical, 12)
                 .background(
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(Color.coppelBlue)
+                        .fill(Color.sedecoRed)
                 )
             }
             .padding(.horizontal, 20)
@@ -129,7 +129,7 @@ struct FavoritesView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(vendor.name)
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundColor(Color.coppelDarkBlue)
+                    .foregroundColor(Color.sedecoInk)
 
                 HStack(spacing: 6) {
                     Image(systemName: "mappin.circle.fill")

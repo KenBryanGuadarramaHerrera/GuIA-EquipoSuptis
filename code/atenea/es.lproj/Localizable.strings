@@ -40,25 +40,25 @@
 
 // MARK: - Onboarding
 "onboarding.title" = "Atenea";
-"onboarding.subtitle" = "Navega, colecciona y conecta en el Mundial 2026";
+"onboarding.subtitle" = "Navega, descubre y conecta con el comercio de tu ciudad";
 "onboarding.feature1" = "Navegación Inteligente";
-"onboarding.feature2" = "Álbum AR";
-"onboarding.feature3" = "Comunidad de Fans";
-"onboarding.page1.description" = "Encuentra estadios, sedes y puntos de interés del Mundial 2026 con navegación AR en tiempo real";
-"onboarding.page2.description" = "Colecciona momentos únicos en realidad aumentada y completa tu álbum del Mundial";
-"onboarding.page3.description" = "Conecta con aficionados de todo el mundo, comparte experiencias y vive la pasión del fútbol";
+"onboarding.feature2" = "Explora la Ciudad";
+"onboarding.feature3" = "Comunidad";
+"onboarding.page1.description" = "Encuentra negocios, servicios y puntos de interés cerca de ti con navegación en tiempo real";
+"onboarding.page2.description" = "Descubre comerciantes locales, productos únicos y las mejores ofertas de tu zona";
+"onboarding.page3.description" = "Conecta con comerciantes y clientes de tu ciudad, comparte experiencias y apoya el comercio local";
 
 // MARK: - Tutorial
 "tutorial.welcome" = "Bienvenido a Atenea";
-"tutorial.welcomeDesc" = "Descubre las sedes del Mundial 2026. Toca los marcadores para ver detalles y coleccionar stickers.";
+"tutorial.welcomeDesc" = "Descubre negocios y comerciantes cerca de ti. Toca los marcadores para ver detalles.";
 "tutorial.menu" = "Menú de Funcionalidades";
-"tutorial.menuDesc" = "Aquí encontrarás recomendaciones, escáner AR, calendario y más funciones.";
+"tutorial.menuDesc" = "Aquí encontrarás recomendaciones, navegación, comunidad y más funciones.";
 "tutorial.search" = "Busca Lugares Cercanos";
 "tutorial.searchDesc" = "Presiona en categorías como restaurantes u hoteles para encontrar lugares cerca de ti.";
 "tutorial.community" = "Tab Comunidad";
-"tutorial.communityDesc" = "Descubre posts de Instagram sobre el Mundial compartidos por la comunidad.";
-"tutorial.album" = "Álbum de Stickers";
-"tutorial.albumDesc" = "Colecciona stickers de todas las sedes y equipos del Mundial. Visita lugares para desbloquearlos.";
+"tutorial.communityDesc" = "Descubre posts y novedades compartidas por la comunidad de comerciantes y clientes.";
+"tutorial.album" = "Explora la Ciudad";
+"tutorial.albumDesc" = "Descubre comerciantes locales y los mejores negocios de tu zona.";
 
 // In-App Tutorial Steps
 "tutorial.map.markers.title" = "Toca los Marcadores";
@@ -76,7 +76,7 @@
 
 // MARK: - Community
 "community.filter.all" = "Todos";
-"community.filter.worldCup" = "Mundial 2026";
+"community.filter.worldCup" = "Destacado";
 "community.filter.trending" = "Trending";
 "community.filter.creator" = "Creador";
 "community.activePosts" = "posts activos";

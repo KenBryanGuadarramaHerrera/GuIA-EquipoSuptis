@@ -8,16 +8,6 @@
 import SwiftUI
 import AuthenticationServices
 
-// MARK: - Confetti Model (reutilizado del Onboarding)
-struct ConfettiPiece2: Identifiable {
-    let id = UUID()
-    var x: CGFloat
-    var y: CGFloat
-    var rotation: Double
-    var color: Color
-    var scale: CGFloat
-}
-
 struct LoginView: View {
     @EnvironmentObject var languageManager: LanguageManager
     @Binding var isLoggedIn: Bool
@@ -26,17 +16,12 @@ struct LoginView: View {
     @State private var showingHelp: Bool = false
     @ObservedObject var userManager = UserManager.shared
     @State private var selectedUser: User?
-    @State private var isWorldCupToday: Bool = false
     @State private var searchEmail: String = ""
     @State private var selectedTab: Int = 1 // 0 = Buscador, 1 = Usuarios
 
     // Biometric
     @State private var showBiometricPrompt = false
     @State private var biometricLoginFailed = false
-
-    // Confetti state
-    @State private var confetti: [ConfettiPiece2] = []
-    @State private var showConfetti = false
 
     // Check if continue button should be enabled
     private var canContinue: Bool {
@@ -55,18 +40,7 @@ struct LoginView: View {
                 backgroundGradient
                 mainContent
 
-                // Confetti overlay
-                if showConfetti {
-                    ForEach(confetti) { piece in
-                        RoundedRectangle(cornerRadius: 2)
-                            .fill(piece.color)
-                            .frame(width: 8, height: 12)
-                            .scaleEffect(piece.scale)
-                            .rotationEffect(.degrees(piece.rotation))
-                            .position(x: piece.x, y: piece.y)
-                    }
-                    .allowsHitTesting(false)
-                }
+
             }
             .alert(LocalizedString("login.helpTitle"), isPresented: $showingHelp) {
                 Button("OK", role: .cancel) { }
@@ -89,9 +63,7 @@ struct LoginView: View {
             } message: {
                 Text("¿Deseas usar \(BiometricAuthService.shared.biometricName) para iniciar sesión más rápido?")
             }
-            .onAppear {
-                isWorldCupToday = false
-            }
+            .onAppear { }
             .id(languageManager.currentLanguage)
         }
     }
@@ -116,7 +88,7 @@ struct LoginView: View {
 
     private var sponsorLogosSection: some View {
         HStack(spacing: 0) {
-            Image("Fundacion-Coppel-Logo")
+            Image("logo_sedeco")
                 .resizable()
                 .scaledToFit()
                 .frame(height: 32)
@@ -124,12 +96,12 @@ struct LoginView: View {
             Spacer()
 
             Rectangle()
-                .fill(Color.coppelDarkBlue.opacity(0.15))
+                .fill(Color.sedecoInk.opacity(0.15))
                 .frame(width: 1, height: 32)
 
             Spacer()
 
-            Image("Coppel-Emprende-Logo")
+            Image("logo_cdmx")
                 .resizable()
                 .scaledToFit()
                 .frame(height: 32)
@@ -139,57 +111,12 @@ struct LoginView: View {
 
     private var headerView: some View {
         HStack(alignment: .center, spacing: 16) {
-            worldCupToggle
             Spacer()
             utilityButtons
         }
         .padding(.horizontal, 24)
         .padding(.top, 8)
         .padding(.bottom, 4)
-    }
-
-    private var worldCupToggle: some View {
-        Button(action: {
-            withAnimation(.spring(response: 0.5, dampingFraction: 0.6)) {
-                isWorldCupToday.toggle()
-            }
-
-            if isWorldCupToday {
-                showConfetti = true
-                initializeConfetti()
-                startConfettiAnimation()
-
-                let impact = UINotificationFeedbackGenerator()
-                impact.notificationOccurred(.success)
-
-                DispatchQueue.main.asyncAfter(deadline: .now() + 4.0) {
-                    showConfetti = false
-                }
-            }
-        }) {
-            HStack(spacing: 6) {
-                worldCupCheckmarkIcon
-                
-                Text(LocalizedString("login.worldCupToday"))
-                    .font(.system(size: 13, weight: isWorldCupToday ? .semibold : .medium))
-                    .foregroundColor(isWorldCupToday ? Color.coppelBlue : Color.coppelDarkBlue)
-            }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
-            .background(Color.coppelBlue.opacity(0.08))
-            .clipShape(Capsule())
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(LocalizedString("login.worldCupToday"))
-        .accessibilityValue(isWorldCupToday ? LocalizedString("login.worldCupChecked") : LocalizedString("login.worldCupUnchecked"))
-    }
-
-    private var worldCupCheckmarkIcon: some View {
-        Image(systemName: isWorldCupToday ? "checkmark.circle.fill" : "circle")
-            .font(.system(size: 16, weight: .medium))
-            .foregroundColor(isWorldCupToday ? Color.coppelBlue : Color.coppelDarkBlue)
-            .rotationEffect(.degrees(isWorldCupToday ? 360 : 0))
-            .animation(.spring(response: 0.6, dampingFraction: 0.5), value: isWorldCupToday)
     }
 
     private var utilityButtons: some View {
@@ -234,7 +161,7 @@ struct LoginView: View {
 
             Text(LocalizedString("login.appName"))
                 .font(.coppelHeadline)
-                .foregroundStyle(Color.coppelDarkBlue)
+                .foregroundStyle(Color.sedecoInk)
         }
         .padding(.top, 20)
     }
@@ -262,7 +189,7 @@ struct LoginView: View {
                     .background(
                         RoundedRectangle(cornerRadius: 10, style: .continuous)
                             .fill(selectedTab == 0 ? Color.white : Color.clear)
-                            .shadow(color: selectedTab == 0 ? Color.coppelDarkBlue.opacity(0.1) : Color.clear, radius: 4, x: 0, y: 2)
+                            .shadow(color: selectedTab == 0 ? Color.sedecoInk.opacity(0.1) : Color.clear, radius: 4, x: 0, y: 2)
                     )
                 }
 
@@ -285,7 +212,7 @@ struct LoginView: View {
                     .background(
                         RoundedRectangle(cornerRadius: 10, style: .continuous)
                             .fill(selectedTab == 1 ? Color.white : Color.clear)
-                            .shadow(color: selectedTab == 1 ? Color.coppelDarkBlue.opacity(0.1) : Color.clear, radius: 4, x: 0, y: 2)
+                            .shadow(color: selectedTab == 1 ? Color.sedecoInk.opacity(0.1) : Color.clear, radius: 4, x: 0, y: 2)
                     )
                 }
             }
@@ -347,7 +274,7 @@ struct LoginView: View {
             HStack(spacing: 12) {
                 Image(systemName: "envelope.fill")
                     .font(.system(size: 18))
-                    .foregroundStyle(Color.coppelBlue.opacity(0.7))
+                    .foregroundStyle(Color.sedecoRed.opacity(0.7))
 
                 ZStack(alignment: .leading) {
                     if searchEmail.isEmpty {
@@ -368,11 +295,11 @@ struct LoginView: View {
             .background(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .fill(Color.white)
-                    .shadow(color: Color.coppelDarkBlue.opacity(0.05), radius: 8, x: 0, y: 2)
+                    .shadow(color: Color.sedecoInk.opacity(0.05), radius: 8, x: 0, y: 2)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .stroke(searchEmail.isEmpty ? Color.clear : Color.coppelBlue.opacity(0.3), lineWidth: 1.5)
+                    .stroke(searchEmail.isEmpty ? Color.clear : Color.sedecoRed.opacity(0.3), lineWidth: 1.5)
             )
         }
         .padding(.top, 8)
@@ -412,7 +339,7 @@ struct LoginView: View {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: agreedToTerms ? "checkmark.circle.fill" : "circle")
                     .font(.system(size: 22))
-                    .foregroundStyle(agreedToTerms ? Color.coppelBlue : .secondary)
+                    .foregroundStyle(agreedToTerms ? Color.sedecoRed : .secondary)
                     .symbolRenderingMode(.hierarchical)
 
                 termsText
@@ -437,7 +364,7 @@ struct LoginView: View {
              Text(LocalizedString("login.privacyLink")).bold())
                 .font(.coppelCaption)
                 .foregroundStyle(.secondary)
-                .tint(.coppelBlue)
+                .tint(.sedecoRed)
         }
     }
 
@@ -449,7 +376,7 @@ struct LoginView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
                 .background(continueButtonBackground)
-                .shadow(color: canContinue ? Color.coppelBlue.opacity(0.3) : Color.clear, radius: 10, x: 0, y: 5)
+                .shadow(color: canContinue ? Color.sedecoRed.opacity(0.3) : Color.clear, radius: 10, x: 0, y: 5)
         }
         .disabled(!canContinue)
         .scaleEffect(CGFloat(canContinue ? 1.0 : 0.98))
@@ -461,7 +388,7 @@ struct LoginView: View {
 
     private var continueButtonBackground: some View {
         RoundedRectangle(cornerRadius: CoppelTheme.CornerRadius.lg, style: .continuous)
-            .fill(canContinue ? Color.coppelBlue : Color.coppelGrey.opacity(0.3))
+            .fill(canContinue ? Color.sedecoRed : Color.coppelGrey.opacity(0.3))
     }
 
     // MARK: - Biometric Login Button
@@ -486,7 +413,7 @@ struct LoginView: View {
             HStack(spacing: 12) {
                 Image(systemName: BiometricAuthService.shared.biometricIcon)
                     .font(.system(size: 28, weight: .medium))
-                    .foregroundStyle(Color.coppelBlue)
+                    .foregroundStyle(Color.sedecoRed)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Iniciar con \(BiometricAuthService.shared.biometricName)")
@@ -504,17 +431,17 @@ struct LoginView: View {
 
                 Image(systemName: "arrow.right.circle.fill")
                     .font(.system(size: 22))
-                    .foregroundStyle(Color.coppelBlue)
+                    .foregroundStyle(Color.sedecoRed)
             }
             .padding(18)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(.white)
-                    .shadow(color: Color.coppelBlue.opacity(0.15), radius: 12, x: 0, y: 4)
+                    .shadow(color: Color.sedecoRed.opacity(0.15), radius: 12, x: 0, y: 4)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .stroke(Color.coppelBlue.opacity(0.3), lineWidth: 1.5)
+                    .stroke(Color.sedecoRed.opacity(0.3), lineWidth: 1.5)
             )
         }
         .buttonStyle(.plain)
@@ -549,7 +476,7 @@ struct LoginView: View {
         .signInWithAppleButtonStyle(.white)
         .frame(height: 54)
         .cornerRadius(14)
-        .shadow(color: .coppelDarkBlue.opacity(0.1), radius: 8, x: 0, y: 4)
+        .shadow(color: .sedecoInk.opacity(0.1), radius: 8, x: 0, y: 4)
         .accessibilityLabel(LocalizedString("login.appleSignIn"))
         .accessibilityHint(LocalizedString("login.appleSignInHint"))
     }
@@ -566,7 +493,7 @@ struct LoginView: View {
             ) {
                 Text(LocalizedString("login.signUp"))
                     .font(.coppelCTA)
-                    .foregroundStyle(Color.coppelBlue)
+                    .foregroundStyle(Color.sedecoRed)
             }
             .accessibilityLabel(LocalizedString("login.signUp"))
             .accessibilityHint(LocalizedString("login.signUpHint"))
@@ -596,9 +523,6 @@ struct LoginView: View {
                 UserDefaults.standard.set(loggedUser.name, forKey: "currentUserName")
                 UserDefaults.standard.set(loggedUser.email, forKey: "currentUserEmail")
             }
-
-            UserDefaults.standard.set(isWorldCupToday, forKey: "isWorldCupToday")
-            print("⚽ Hoy es el Mundial: \(isWorldCupToday ? "SÍ" : "NO")")
 
             // Ofrecer Face ID si está disponible y no habilitado aún
             // Si se muestra el prompt, NO navegar — se navega al cerrar el alert
@@ -661,38 +585,6 @@ struct LoginView: View {
         }
     }
 
-    // MARK: - Confetti Functions
-
-    private func initializeConfetti() {
-        let screenWidth = UIScreen.main.bounds.width
-        confetti = (0..<50).map { _ in
-            ConfettiPiece2(
-                x: CGFloat.random(in: 0...screenWidth),
-                y: -50,
-                rotation: Double.random(in: 0...360),
-                color: [
-                    Color.red, Color.orange, Color.yellow,
-                    Color.green, Color.blue, Color.purple,
-                    Color.pink, Color.cyan
-                ].randomElement() ?? .blue,
-                scale: CGFloat.random(in: 0.5...1.0)
-            )
-        }
-    }
-
-    private func startConfettiAnimation() {
-        for index in confetti.indices {
-            let delay = Double(index) * 0.02
-            let duration = Double.random(in: 2...4)
-
-            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
-                withAnimation(.easeIn(duration: duration)) {
-                    confetti[index].y = UIScreen.main.bounds.height + 100
-                    confetti[index].rotation += 720
-                }
-            }
-        }
-    }
 }
 
 // MARK: - User Selection Card Component
@@ -717,7 +609,7 @@ struct UserSelectionCard: View {
             )
         case .user:
             return LinearGradient(
-                colors: [Color.coppelBlue.opacity(0.8), Color.coppelLightBlue.opacity(0.6)],
+                colors: [Color.sedecoRed.opacity(0.8), Color.sedecoRedLight.opacity(0.6)],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
@@ -728,7 +620,7 @@ struct UserSelectionCard: View {
         switch user.role {
         case .admin: return .coppelOrange
         case .merchant: return .coppelPurple
-        case .user: return .coppelBlue
+        case .user: return .sedecoRed
         }
     }
 
@@ -741,7 +633,7 @@ struct UserSelectionCard: View {
     }
 
     private var shadowColor: Color {
-        isSelected ? Color.coppelBlue.opacity(0.2) : Color.coppelDarkBlue.opacity(0.05)
+        isSelected ? Color.sedecoRed.opacity(0.2) : Color.sedecoInk.opacity(0.05)
     }
 
     private var shadowRadius: CGFloat {
@@ -849,7 +741,7 @@ struct UserSelectionCard: View {
     private var checkmarkView: some View {
         Image(systemName: "checkmark.circle.fill")
             .font(.system(size: 26))
-            .foregroundStyle(Color.coppelBlue)
+            .foregroundStyle(Color.sedecoRed)
             .transition(.scale.combined(with: .opacity))
     }
 
@@ -866,13 +758,12 @@ struct UserSelectionCard: View {
 
     private var cardBorder: some View {
         RoundedRectangle(cornerRadius: CoppelTheme.CornerRadius.lg, style: .continuous)
-            .strokeBorder(isSelected ? Color.coppelBlue : Color.clear, lineWidth: 2)
+            .strokeBorder(isSelected ? Color.sedecoRed : Color.clear, lineWidth: 2)
     }
     private var sponsorLogosSection: some View {
         HStack(spacing: 0) {
-            // Fundación Coppel (izquierda)
-            // [Asset: FundacionCoppelLogoWhite]
-            Image("Fundacion-Coppel-Logo")
+            // SEDECO (izquierda)
+            Image("logo_sedeco")
                 .resizable()
                 .scaledToFit()
                 .frame(height: 32)
@@ -886,9 +777,8 @@ struct UserSelectionCard: View {
 
             Spacer()
 
-            // Coppel Emprende (derecha)
-            // [Asset: CoppelEmprendeLogoWhite]
-            Image("Coppel-Emprende-Logo")
+            // CDMX (derecha)
+            Image("logo_cdmx")
                 .resizable()
                 .scaledToFit()
                 .frame(height: 48)

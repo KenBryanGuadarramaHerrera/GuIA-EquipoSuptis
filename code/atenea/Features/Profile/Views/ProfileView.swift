@@ -27,7 +27,7 @@ struct UserProfileView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(LocalizedString("profile.title"))
                                 .font(.system(size: 28, weight: .bold, design: .rounded))
-                                .foregroundColor(Color.coppelDarkBlue)
+                                .foregroundColor(Color.sedecoInk)
 
                             Text(LocalizedString("profile.subtitle"))
                                 .font(.system(size: 13, weight: .medium))
@@ -50,7 +50,7 @@ struct UserProfileView: View {
                         ZStack(alignment: .bottomTrailing) {
                             ZStack {
                                 Circle()
-                                    .fill(Color.coppelBlue)
+                                    .fill(Color.sedecoRed)
                                     .frame(width: 100, height: 100)
 
                                 Image(systemName: "person.fill")
@@ -89,7 +89,7 @@ struct UserProfileView: View {
                                 HStack(spacing: 6) {
                                     Text(userManager.currentUser?.name ?? LocalizedString("profile.defaultUser"))
                                         .font(.system(size: 22, weight: .bold, design: .rounded))
-                                        .foregroundColor(Color.coppelDarkBlue)
+                                        .foregroundColor(Color.sedecoInk)
 
                                     if userManager.currentUser?.trustLevel.isGreen == true {
                                         Image(systemName: userManager.currentUser?.trustLevel.icon ?? "checkmark.seal.fill")
@@ -203,7 +203,7 @@ struct UserProfileView: View {
                 .padding(.vertical, 14)
                 .background(
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(Color.coppelBlue)
+                        .fill(Color.sedecoRed)
                 )
             }
             .padding(.top, 8)

@@ -70,14 +70,6 @@ struct SimpleTabBar: View {
                         showLabel: showLabel && selectedTabForLabel == 2,
                         action: { handleTabTap(2) }
                     )
-
-                    TabBarItemCollapsible(
-                        icon: "square.grid.3x3.fill",
-                        label: LocalizedString("tab.more"),
-                        isSelected: selectedTab == 3,
-                        showLabel: showLabel && selectedTabForLabel == 3,
-                        action: { handleTabTap(3) }
-                    )
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
@@ -183,7 +175,7 @@ struct TabBarItemCollapsible: View {
     }
 
     private var activeGradient: LinearGradient {
-        LinearGradient(colors: [.coppelBlue, .coppelLightBlue], startPoint: .topLeading, endPoint: .bottomTrailing)
+        LinearGradient(colors: [.sedecoRed, .sedecoRedLight], startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 
     private var inactiveGradient: LinearGradient {

@@ -46,14 +46,14 @@ struct VenuesListView: View {
                         Button(action: { dismiss() }) {
                             Image(systemName: "chevron.left")
                                 .font(.system(size: 18, weight: .semibold))
-                                .foregroundColor(Color.coppelYellow)
+                                .foregroundColor(Color.sedecoGold)
                                 .frame(width: 44, height: 44)
                         }
 
                         VStack(alignment: .leading, spacing: 2) {
                             Text(LocalizedString("venue.fifa2026"))
                                 .font(.system(size: 22, weight: .bold, design: .rounded))
-                                .foregroundColor(Color.coppelYellow)
+                                .foregroundColor(Color.sedecoGold)
 
                             Text(String(format: LocalizedString("venue.venueCount"), filteredVenues.count))
                                 .font(.system(size: 12, weight: .medium))
@@ -64,13 +64,13 @@ struct VenuesListView: View {
 
                         Image(systemName: "soccerball")
                             .font(.system(size: 20, weight: .bold))
-                            .foregroundColor(Color.coppelYellow)
+                            .foregroundColor(Color.sedecoGold)
                             .frame(width: 44, height: 44)
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 12)
                 }
-                .background(Color.coppelDarkBlue)
+                .background(Color.sedecoInk)
 
                 // Country filter
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -128,12 +128,12 @@ struct VenuesListView: View {
         Button(action: action) {
             Text(country)
                 .font(.system(size: 14, weight: isSelected ? .bold : .medium, design: .rounded))
-                .foregroundColor(isSelected ? .white : Color.coppelDarkBlue)
+                .foregroundColor(isSelected ? .white : Color.sedecoInk)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .background(
                     RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .fill(isSelected ? Color.coppelBlue : Color.white)
+                        .fill(isSelected ? Color.sedecoRed : Color.white)
                 )
         }
     }
@@ -168,7 +168,7 @@ struct VenuesListView: View {
                     .padding(.vertical, 6)
                     .background(
                         Capsule()
-                            .fill(Color.coppelDarkBlue.opacity(0.6))
+                            .fill(Color.sedecoInk.opacity(0.6))
                     )
                     .padding(10)
 
@@ -199,11 +199,11 @@ struct VenuesListView: View {
                         HStack(spacing: 6) {
                             Image(systemName: "person.2.fill")
                                 .font(.system(size: 14, weight: .semibold))
-                                .foregroundColor(Color.coppelBlue)
+                                .foregroundColor(Color.sedecoRed)
 
                             Text(venue.capacity)
                                 .font(.system(size: 12, weight: .medium, design: .rounded))
-                                .foregroundColor(Color.coppelDarkBlue)
+                                .foregroundColor(Color.sedecoInk)
                                 .lineLimit(1)
                         }
 
@@ -212,11 +212,11 @@ struct VenuesListView: View {
                         HStack(spacing: 6) {
                             Image(systemName: "calendar.circle.fill")
                                 .font(.system(size: 14, weight: .semibold))
-                                .foregroundColor(Color.coppelYellow)
+                                .foregroundColor(Color.sedecoGold)
 
                             Text(venue.inauguration)
                                 .font(.system(size: 12, weight: .medium, design: .rounded))
-                                .foregroundColor(Color.coppelDarkBlue)
+                                .foregroundColor(Color.sedecoInk)
                                 .lineLimit(1)
                         }
 
@@ -229,7 +229,7 @@ struct VenuesListView: View {
 
                             Text("\(venue.matches.count)")
                                 .font(.system(size: 12, weight: .medium, design: .rounded))
-                                .foregroundColor(Color.coppelDarkBlue)
+                                .foregroundColor(Color.sedecoInk)
                         }
                     }
                     .padding(.horizontal, 14)
@@ -241,7 +241,7 @@ struct VenuesListView: View {
                         Image(systemName: "arrow.right.circle.fill")
                             .font(.system(size: 13, weight: .semibold))
                     }
-                    .foregroundColor(Color.coppelBlue)
+                    .foregroundColor(Color.sedecoRed)
                     .padding(.horizontal, 14)
                 }
                 .padding(.vertical, 12)
@@ -256,7 +256,7 @@ struct VenuesListView: View {
                     .stroke(Color.coppelBeige, lineWidth: 1)
             )
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .shadow(color: Color.coppelDarkBlue.opacity(0.08), radius: 8, x: 0, y: 4)
+            .shadow(color: Color.sedecoInk.opacity(0.08), radius: 8, x: 0, y: 4)
         }
         .buttonStyle(PlainButtonStyle())
     }
