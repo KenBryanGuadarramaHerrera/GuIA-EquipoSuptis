@@ -44,23 +44,8 @@ export async function fetchDENUEFromINEGI({ token, condition, lat, lng, radius, 
     throw new Error('Falta token de INEGI o endpoint proxy.');
   }
 
+  const safeCondition = encodeURIComponent(condition || 'todos');
   const safeRadius = Math.min(Number(radius || 1000), 5000);
-
-  // Normalize condition for the itzamna proxy:
-  // 1. Remove accents (NFD decomposition, strip combining marks)
-  // 2. Lowercase
-  // 3. Replace spaces with + (proxy uses + not %20)
-  function normalizeCondition(str) {
-    return (str || 'todos')
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')  // strip accents
-      .toLowerCase()
-      .trim()
-      .replace(/\s+/g, '+');            // spaces → +
-  }
-
-  const conditionForProxy = normalizeCondition(condition);
-  const conditionEncoded = encodeURIComponent(condition || 'todos');
 
   /**
    * API_REPLACE_PRODUCTION:
@@ -68,10 +53,9 @@ export async function fetchDENUEFromINEGI({ token, condition, lat, lng, radius, 
    *   GET /api/sedeco/denue/buscar?condition=cafetería&lat=19.43&lng=-99.13&radius=1500
    * El backend agrega token, resuelve CORS, registra auditoría y normaliza JSON.
    */
-  const directUrl = `https://www.inegi.org.mx/app/api/denue/v1/consulta/Buscar/${conditionEncoded}/${lat},${lng}/${safeRadius}/${token}`;
-  // itzamna proxy expects: ?condition=cafeterias+fuentes+sodas&lat=...&lng=...&radius=...
+  const directUrl = `https://www.inegi.org.mx/app/api/denue/v1/consulta/Buscar/${safeCondition}/${lat},${lng}/${safeRadius}/${token}`;
   const url = proxyUrl
-    ? `${proxyUrl}?condition=${conditionForProxy}&lat=${lat}&lng=${lng}&radius=${safeRadius}`
+    ? `${proxyUrl}?condition=${safeCondition}&lat=${lat}&lng=${lng}&radius=${safeRadius}`
     : directUrl;
 
   const response = await fetch(url, { headers: proxyUrl ? { 'Accept': 'application/json' } : undefined });

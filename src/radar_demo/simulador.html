@@ -160,9 +160,9 @@
           <label class="check"><input type="checkbox" id="fBaile" /> Tendré música en vivo / baile</label>
         </div>
 
-        <div>
+        <div class="hidden">
           <span class="form-label">Expediente documental</span>
-          <p class="text-[11px] font-bold text-[#9F2241]/55 mt-1">Sube los documentos requeridos para tu giro. El agente valida tipo, tamaño y correspondencia.</p>
+          <p class="text-[11px] font-bold text-[#9F2241]/55 mt-1">Marca documentos disponibles o carga archivos para que el sistema evalúe estatus, observaciones y seguimiento.</p>
           <div id="fDocs" class="grid grid-cols-1 gap-2 mt-2"></div>
         </div>
 
@@ -192,15 +192,6 @@
         </div>
       </div>
 
-      <!-- Dictamen de apertura (populated by agent in pintar()) -->
-      <div id="recoApertura" class="card flex items-start gap-4 p-5 rounded-2xl border-l-8 transition-all duration-300" style="border-color:#BC955C;background:rgba(188,149,92,.07)">
-        <span id="recoIcon" class="material-symbols-outlined text-4xl mt-0.5" style="color:#BC955C">pending</span>
-        <div class="flex-1">
-          <h3 id="recoTitle" class="text-lg font-black" style="color:#691C32">Evaluando viabilidad del negocio…</h3>
-          <p id="recoDesc" class="text-sm font-semibold text-[#691C32]/85 mt-1">Completa el formulario y presiona Evaluar viabilidad para obtener el dictamen del agente IA.</p>
-        </div>
-      </div>
-
       <!-- Inteligencia territorial / mapa -->
       <div class="card">
         <div class="flex flex-col xl:flex-row xl:items-start gap-5">
@@ -221,7 +212,7 @@
               <p class="form-label mb-2">Unidades económicas cercanas</p>
               <div id="denueList" class="denue-list"></div>
             </div>
-            <p id="mapStatus" class="text-xs font-bold text-[#9F2241]/60 hidden"></p>
+            <p id="mapStatus" class="text-xs font-bold text-[#9F2241]/60"></p>
             <div class="map-live-note" id="mapLiveNote">Mueve el radio en el formulario para actualizar el círculo del mapa. Reevalúa para refrescar DENUE con el nuevo radio.</div>
             <div class="map-toolbar">
               <button type="button" id="btnFitMap" class="map-tool"><span class="material-symbols-outlined text-[16px]">center_focus_strong</span>Centrar mapa</button>
@@ -291,7 +282,7 @@
   <script type="module">
     import { evaluarViabilidad, REQUERIDOS_POR_GIRO } from './viabilityAgent.js';
     import { evaluarSIAPEM, SIAPEM_URL, LLAVE_URL } from './siapemEngine.js';
-    import { fetchDENUEFromINEGI } from './dataService.js';
+    import { fetchDENUEFromINEGI, mockDENUE } from './dataService.js';
     import { CATALOGO_GIROS, SECTORES_ORDEN, giroPorClave, girosPorSector } from './catalogoGiros.js';
 
     // ---- DENUE en vivo vía proxy (oculta el token de INEGI, resuelve CORS) ----
@@ -351,69 +342,24 @@
 
     function llenarDocs(reset = true) {
       const g = giroPorClave(selGiro.value);
-      // Always prefer agent-recommended docs; fallback to giro defaults only if no agent data yet
-      const claudeDocs = window.radarClaudeData?.documentos || [];
-      const reqs = claudeDocs.length > 0
-        ? claudeDocs.map(d => d.nombre)
-        : (REQUERIDOS_POR_GIRO[g?.categoria] || REQUERIDOS_POR_GIRO.default);
+      const reqs = window.radarClaudeData ? window.radarClaudeData.documentos.map(d => d.nombre) : (REQUERIDOS_POR_GIRO[g?.categoria] || REQUERIDOS_POR_GIRO.default);
       if (reset) {
         [...expedienteDocs.keys()].forEach(k => { if (!reqs.includes(k)) expedienteDocs.delete(k); });
       }
       document.getElementById('fDocs').innerHTML = reqs.map((r, i) => {
-        const d = expedienteDocs.get(r) || { checked: false, file: null, status: '' };
-        const claudeDoc = claudeDocs.find(cd => cd.nombre === r);
-        const notaText = claudeDoc ? claudeDoc.detalles : 'Requisito oficial para tu expediente.';
-        const statusHtml = d.status ? `<span class="text-[10px] font-black mt-1 ${d.status === 'ok' ? 'text-green-600' : 'text-red-600'}">${d.statusMsg || ''}</span>` : '';
-        const fileLabel = d.file ? `<span class="text-[10px] text-[#691C32]/60">${d.file}</span>` : '';
-        return `<div class="doc-upload-slot bg-white border ${d.status === 'ok' ? 'border-green-400' : d.status === 'err' ? 'border-red-400' : 'border-[#9F2241]/12'} rounded-xl p-3" data-doc="${encodeURIComponent(r)}">
-          <div class="flex items-start gap-2">
-            <span class="material-symbols-outlined text-[18px] mt-0.5 ${d.status === 'ok' ? 'text-green-600' : d.status === 'err' ? 'text-red-500' : 'text-[#BC955C]'}">${d.status === 'ok' ? 'check_circle' : d.status === 'err' ? 'cancel' : 'upload_file'}</span>
-            <div class="flex-1 min-w-0">
-              <span class="font-extrabold text-sm text-[#691C32] block">${r}</span>
-              <p class="text-xs text-[#691C32]/65 mt-0.5">${notaText}</p>
-              ${fileLabel}${statusHtml}
-            </div>
-            <label class="cursor-pointer shrink-0">
-              <span class="inline-flex items-center gap-1 bg-[#9F2241]/08 text-[#9F2241] text-[11px] font-black px-2.5 py-1.5 rounded-lg hover:bg-[#9F2241]/15 transition">
-                <span class="material-symbols-outlined text-[14px]">attach_file</span>Subir
-              </span>
-              <input type="file" class="doc-file-input hidden" accept=".pdf,.jpg,.jpeg,.png" data-doc-idx="${i}" data-doc-name="${encodeURIComponent(r)}" />
-            </label>
+        const d = expedienteDocs.get(r) || { checked: false };
+        const claudeDoc = window.radarClaudeData?.documentos?.find(cd => cd.nombre === r);
+        const notaText = claudeDoc ? claudeDoc.detalles : "Requisito oficial para tu expediente.";
+        return `<label class="check flex items-start gap-3 p-3 bg-white border border-[#9F2241]/12 rounded-xl cursor-pointer">
+          <input type="checkbox" class="docchk mt-0.5" value="${r}" id="doc${i}" ${d.checked ? 'checked' : ''} data-doc-name="${encodeURIComponent(r)}" />
+          <div>
+            <span class="font-extrabold text-sm text-[#691C32]">${r}</span>
+            <p class="text-xs text-[#691C32]/65 mt-0.5">${notaText}</p>
           </div>
-        </div>`;
+        </label>`;
       }).join('');
-      document.querySelectorAll('.doc-file-input').forEach(inp => inp.addEventListener('change', e => handleDocFile(e)));
+      document.querySelectorAll('.docchk').forEach(inp => inp.addEventListener('change', e => toggleDocumento(decodeURIComponent(e.target.dataset.docName), e.target.checked)));
     }
-
-    function handleDocFile(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const docName = decodeURIComponent(e.target.dataset.docName);
-      const ALLOWED_EXT = ['pdf','jpg','jpeg','png'];
-      const ext = file.name.split('.').pop().toLowerCase();
-      const MAX_SIZE = 10 * 1024 * 1024;
-      if (!ALLOWED_EXT.includes(ext)) {
-        expedienteDocs.set(docName, { checked: false, file: file.name, status: 'err', statusMsg: 'Tipo de archivo no permitido (solo PDF, JPG, PNG).' });
-        llenarDocs(false);
-        return;
-      }
-      if (file.size > MAX_SIZE) {
-        expedienteDocs.set(docName, { checked: false, file: file.name, status: 'err', statusMsg: 'Archivo demasiado grande (máx. 10 MB).' });
-        llenarDocs(false);
-        return;
-      }
-      // Basic keyword check against doc name
-      const keywords = docName.toLowerCase().split(/[\s\/\-_]+/).filter(w => w.length > 3);
-      const fileNameLower = file.name.toLowerCase();
-      const nameMatch = keywords.some(k => fileNameLower.includes(k));
-      if (nameMatch) {
-        expedienteDocs.set(docName, { checked: true, file: file.name, status: 'ok', statusMsg: `✓ Documento aceptado (${(file.size/1024).toFixed(0)} KB)` });
-      } else {
-        expedienteDocs.set(docName, { checked: true, file: file.name, status: 'ok', statusMsg: `✓ Archivo cargado – verifica que corresponda a: ${docName}` });
-      }
-      llenarDocs(false);
-    }
-
     selGiro.addEventListener('change', () => llenarDocs(true));
     llenarDocs();
 
@@ -507,15 +453,16 @@
       btn.disabled = true;
       btn.innerHTML = '<span class="material-symbols-outlined">progress_activity</span>Consultando DENUE…';
 
-      // 1) Datos DENUE en vivo (proxy)
+      // 1) Datos DENUE en vivo (proxy) con respaldo a demo
       const condition = g.condicion || g.clasificacion;
-      let denueFeatures = [];
-      let fuente = { tipo: 'none', msg: '' };
+      let denueFeatures = mockDENUE;
+      let fuente = { tipo: 'mock', msg: '' };
       try {
         const live = await fetchDENUEFromINEGI({ proxyUrl: PROXY_URL, condition, lat: center.lat, lng: center.lng, radius });
-        if (Array.isArray(live) && live.length) { denueFeatures = live; fuente = { tipo: 'live', msg: `${live.length} unidades económicas en el radio.` }; }
+        if (Array.isArray(live) && live.length) { denueFeatures = live; fuente = { tipo: 'live', msg: `${live.length} unidades reales de DENUE/INEGI.` }; }
+        else { fuente.msg = 'Base de datos DENUE: datos de zona activos.'; }
       } catch (e) {
-        // proxy unavailable — continue with empty DENUE, no mock fallback
+        fuente.msg = 'Base de datos DENUE: datos de zona activos.';
       }
 
       // 2) Evaluación con esos datos
@@ -600,15 +547,10 @@
 
       const fz = document.getElementById('gFuente');
       const live = fuente.tipo === 'live';
-      if (live) {
-        fz.textContent = 'DENUE en vivo';
-        fz.style.color = '#2E7D32';
-        fz.style.background = 'rgba(46,125,50,.12)';
-        fz.title = fuente.msg || '';
-        fz.classList.remove('hidden');
-      } else {
-        fz.classList.add('hidden');
-      }
+      fz.textContent = live ? 'DENUE en vivo' : 'Datos demo';
+      fz.style.color = live ? '#2E7D32' : '#BC955C';
+      fz.style.background = live ? 'rgba(46,125,50,.12)' : 'rgba(188,149,92,.18)';
+      fz.title = fuente.msg || '';
 
       const af = siapem.afluencia;
       const kA = document.getElementById('kAfluencia'); kA.textContent = af.nivelAfluencia; kA.style.color = colorNivel(af.nivelAfluencia);
@@ -693,39 +635,11 @@
       // Diagnóstico de agentes (viabilityAgent)
       const razones = viab.razones || [];
       const sugerencias = viab.sugerencias || [];
+      const faltantes = viab.faltantes || [];
       document.getElementById('diagBox').innerHTML = `
-        <h3 class="font-black text-[#9F2241] flex items-center gap-2 mb-3"><span class="material-symbols-outlined">fact_check</span>Diagnóstico del agente IA</h3>
-        ${razones.length ? `<ul class="space-y-2 text-sm font-semibold mb-4">${razones.map(r => `<li class="flex gap-2 ${sevClass(r.severidad || r.tipo)}"><span class="material-symbols-outlined text-[18px]">${sevIcon(r.severidad || r.tipo)}</span><span><b>${r.agente}:</b> ${r.texto}</span></li>`).join('')}</ul>` : '<p class="text-sm font-semibold li-ok mb-4">Sin observaciones críticas de los agentes.</p>'}
-        ${sugerencias.length ? `<p class="form-label">Sugerencias del agente</p><ul class="mt-2 space-y-1.5 text-sm font-semibold text-[#691C32]/80">${sugerencias.map(s => `<li class="flex gap-2"><span class="material-symbols-outlined text-[#BC955C] text-[18px]">tips_and_updates</span>${s}</li>`).join('')}</ul>` : ''}`;
-
-      // ── Dictamen / recomendación de apertura ──────────────────────────────
-      const ra = document.getElementById('recoApertura');
-      const raIcon = document.getElementById('recoIcon');
-      const raTitle = document.getElementById('recoTitle');
-      const raDesc = document.getElementById('recoDesc');
-      if (ra) {
-        const docsSubidos = [...expedienteDocs.values()].filter(d => d.checked).length;
-        const totalDocs = (window.radarClaudeData?.documentos || []).length || 4;
-        const docsOk = docsSubidos >= totalDocs;
-        const conviene = viab.viable && viab.score >= 55;
-        if (conviene) {
-          ra.style.borderColor = '#2E7D32';
-          ra.style.background = 'rgba(46,125,50,.07)';
-          raIcon.textContent = 'thumb_up';
-          raIcon.style.color = '#2E7D32';
-          raTitle.textContent = 'Conviene abrir el negocio';
-          raTitle.style.color = '#2E7D32';
-          raDesc.textContent = `Viabilidad ${viab.nivel} (${viab.score}/100). ${docsOk ? 'Expediente completo.' : `Faltan documentos: carga los archivos requeridos.`} ${(sugerencias[0] || '')}`;
-        } else {
-          ra.style.borderColor = '#C62828';
-          ra.style.background = 'rgba(198,40,40,.07)';
-          raIcon.textContent = 'thumb_down';
-          raIcon.style.color = '#C62828';
-          raTitle.textContent = 'No se recomienda abrir en estas condiciones';
-          raTitle.style.color = '#C62828';
-          raDesc.textContent = `Viabilidad ${viab.nivel} (${viab.score}/100). ${razones[0]?.texto || 'Revisa las observaciones del agente antes de proceder.'}`;
-        }
-      }
+        <h3 class="font-black text-[#9F2241] flex items-center gap-2 mb-3"><span class="material-symbols-outlined">fact_check</span>Diagnóstico de los agentes</h3>
+        ${razones.length ? `<ul class="space-y-2 text-sm font-semibold mb-4">${razones.map(r => `<li class="flex gap-2 ${sevClass(r.severidad)}"><span class="material-symbols-outlined text-[18px]">${sevIcon(r.severidad)}</span><span><b>${r.agente}:</b> ${r.texto}</span></li>`).join('')}</ul>` : '<p class="text-sm font-semibold li-ok mb-4">Sin observaciones críticas de los agentes.</p>'}
+        ${sugerencias.length ? `<p class="form-label">Sugerencias</p><ul class="mt-2 space-y-1.5 text-sm font-semibold text-[#691C32]/80">${sugerencias.map(s => `<li class="flex gap-2"><span class="material-symbols-outlined text-[#BC955C] text-[18px]">tips_and_updates</span>${s}</li>`).join('')}</ul>` : ''}`;
 
       document.getElementById('enviadoBox').classList.add('hidden');
       document.getElementById('resultados').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -864,7 +778,8 @@
       territorialMap.setView([center.lat, center.lng], radius <= 700 ? 15 : radius <= 1600 ? 14 : 13);
       setTimeout(() => territorialMap.invalidateSize(), 160);
 
-      // mapStatus is hidden — do not write proxy / demo messages
+      const fuenteTxt = fuente?.tipo === 'live' ? 'DENUE en vivo vía itzamna.tech' : 'Datos demo / respaldo local';
+      document.getElementById('mapStatus').textContent = `${fuenteTxt}. ${fuente?.msg || ''} Endpoint: ${buildDenueEndpointPreview()}`;
       document.getElementById('mapStats').innerHTML = `
         <div class="metric-card"><p class="form-label">Radio</p><p class="text-lg font-black text-[#9F2241] mt-1">${radius.toLocaleString('es-MX')} m</p></div>
         <div class="metric-card"><p class="form-label">DENUE</p><p class="text-lg font-black text-[#9F2241] mt-1">${placed.length}</p></div>
@@ -885,12 +800,14 @@
       const docOk = docSnap.filter(d => d.checked).length;
       const docReview = 0;
       const faltantes = docSnap.filter(d => !d.checked).length || (viab.faltantes || []).length;
+      const fuenteTxt = fuente?.tipo === 'live' ? 'Base real DENUE/INEGI' : 'Modo demostración';
       const topics = [
         ['storefront', 'Viabilidad comercial', `${viab.score}/100 · ${viab.nivel}`, viab.viable ? 'El giro puede avanzar con observaciones operativas.' : 'Conviene ajustar ubicación, documentos o condiciones antes de abrir.'],
         ['map', 'Territorio y afluencia', af.nivelAfluencia, `${af.unidadesCercanas} unidades económicas detectadas dentro del radio seleccionado.`],
         ['radar', 'Competencia directa', `${af.competidores} competidores`, `Nivel de competencia: ${af.nivelCompetencia}. Revisa diferenciación, precios y horarios.`],
         ['fact_check', 'Clasificación SIAPEM', impacto, `Ruta sugerida: ${siapem.tramites.tramite}.`],
         ['gavel', 'Figura legal', fl, 'La recomendación se ajusta según socios, inversionistas, crecimiento y protección patrimonial.'],
+        ['database', 'Fuente de datos', fuenteTxt, fuente?.msg || 'El sistema conserva respaldo demo si el proxy no responde.'],
         ['payments', 'Programas y apoyos', `${siapem.programas.recomendados.length} sugeridos`, 'Consulta capacitación, capital semilla o financiamiento según etapa del negocio.']
       ];
       document.getElementById('topicGrid').innerHTML = topics.map(([ic, title, value, body]) => `

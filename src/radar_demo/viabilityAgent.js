@@ -11,6 +11,7 @@
  * razonamiento a un agente LLM vía backend (Ollama / proxy SEDECO) y conserva
  * el desglose local como respaldo.
  */
+import { mockDENUE, mockZoning, mockMarkets } from './dataService.js';
 
 const PESOS = { normativo: 0.35, mercado: 0.30, documental: 0.25, cobertura: 0.10 };
 
@@ -42,13 +43,13 @@ export async function evaluarViabilidad(input, opciones = {}) {
 
 function evaluarLocal(input) {
   const {
-    businessType = 'café',
+    businessType = 'cafetería',
     alcaldia = 'Cuauhtémoc',
     center = { lat: 19.432608, lng: -99.133209 },
     radius = 1500,
     documentos = [],
     requeridos = [],
-    denueFeatures = [],
+    denueFeatures = mockDENUE,
     inversion = 'media',
     ventaAlcohol = false
   } = input;
@@ -98,15 +99,35 @@ function agenteMercado({ businessType, center, radius, denueFeatures }) {
 }
 
 function agenteNormativo({ businessType, center, alcaldia, inversion, ventaAlcohol }) {
-  // Use empty zoning array — no mock data. The agent works deterministically on known alcaldia rules.
-  const zona = null;
+  const zona = mockZoning.find((z) => puntoEnPoligono(center, z.geometry.coordinates[0]));
   const hallazgos = [];
   const sugerencias = [];
-  let score = 85, bloqueante = false;
+  let score = 90, bloqueante = false;
 
-  // 1. Uso de suelo — without live SEDUVI polygons we skip blocking check
-  hallazgos.push({ tipo: 'ok', texto: 'Ubica el local en una zona con uso de suelo compatible con tu giro (verifica en SEDUVI).' });
-  sugerencias.push('Solicita el Certificado Único de Zonificación de Uso del Suelo (SEDUVI) para confirmar compatibilidad.');
+  // 1. Uso de suelo (Zonificación)
+  if (!zona) {
+    score -= 20;
+    hallazgos.push({ tipo: 'media', texto: 'El punto no cae en un polígono SEDUVI demo; se requiere validar zonificación.' });
+    sugerencias.push('Solicita el Certificado Único de Zonificación de Uso del Suelo (SEDUVI) para confirmar compatibilidad.');
+  } else if (zona.properties.status === 'restricted') {
+    score = 10;
+    bloqueante = true;
+    hallazgos.push({ tipo: 'alta', texto: `Uso de suelo restringido en ${zona.properties.name} (${zona.properties.zoningType}).` });
+    sugerencias.push('La zona tiene restricciones habitacionales estrictas. Se recomienda reubicar el negocio.');
+  } else if (zona.properties.status === 'review') {
+    score -= 30;
+    hallazgos.push({ tipo: 'media', texto: `Requiere revisión especial por impacto vecinal en ${zona.properties.name}.` });
+    sugerencias.push('Prepara estudios de impacto urbano/vial y solicita visto bueno de protección civil.');
+  } else {
+    const permitido = (zona.properties.allowedUses || []).includes(businessType);
+    if (!permitido) {
+      score -= 40;
+      hallazgos.push({ tipo: 'alta', texto: `El giro "${businessType}" no está listado en los usos permitidos de ${zona.properties.name}.` });
+      sugerencias.push('Valida con SEDUVI si existe algún derecho adquirido o solicita uso de suelo condicionado.');
+    } else {
+      hallazgos.push({ tipo: 'ok', texto: `Uso de suelo compatible en ${zona.properties.name}.` });
+    }
+  }
 
   // 2. Rúbrica de Inversión y Rentas
   const rentaEstimada = RENTAS_ALCALDIA[alcaldia] || 15000;
@@ -143,12 +164,19 @@ function agenteDocumental({ documentos, requeridos }) {
 }
 
 function agenteCobertura({ alcaldia, center }) {
-  // Without live market data, provide a neutral positive assessment
-  const hallazgos = [
-    { tipo: 'ok', texto: 'Zona con infraestructura urbana de CDMX. Verifica mercados públicos y atractores cercanos.' }
-  ];
+  const dist = Math.min(...mockMarkets.map((m) => distanciaM(center, coordsDe(m))));
+  const hallazgos = [];
   const sugerencias = [];
-  return { clave: 'cobertura', nombre: 'Agente de Cobertura', score: 80, hallazgos, sugerencias };
+  let score;
+  if (dist <= 1500) {
+    score = 90;
+    hallazgos.push({ tipo: 'ok', texto: `Buena cobertura urbana: mercado público a ${Math.round(dist)} m.` });
+  } else {
+    score = 65;
+    hallazgos.push({ tipo: 'media', texto: `Mercado público más cercano a ${Math.round(dist)} m.` });
+    sugerencias.push('Zona con cobertura limitada de mercados; puede significar una oportunidad por menor competencia tradicional.');
+  }
+  return { clave: 'cobertura', nombre: 'Agente de Cobertura', score, hallazgos, sugerencias };
 }
 
 /* --------------------------- Utilidades --------------------------- */

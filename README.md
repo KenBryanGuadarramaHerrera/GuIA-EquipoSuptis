@@ -1,85 +1,94 @@
-# SecretarIA — SEDECO CDMX
+# GuIA - Equipo Suptis (SEDECO CDMX)
 
-### Sistema Inteligente para la Automatización, Predicción y Auditoría de Trámites Económicos
+## Descripcion General del Proyecto
 
-SecretarIA es una plataforma web diseñada para mitigar la saturación burocrática en la **Secretaría de Desarrollo Económico de la Ciudad de México (SEDECO)**. Automatiza la lectura, clasificación, validación y dictaminación de expedientes mediante **IA**, manteniendo siempre al funcionario en control del proceso (*Man-in-the-Loop*).
+GuIA es una plataforma web inteligente disenada para mitigar la saturacion burocratica en la Secretaria de Desarrollo Economico de la Ciudad de Mexico (SEDECO). El sistema automatiza la lectura, clasificacion, validacion y dictaminacion de expedientes de tramites economicos mediante el uso de Inteligencia Artificial (IA), manteniendo en todo momento al funcionario en control del proceso bajo el esquema de "Man-in-the-Loop". 
 
----
+Adicionalmente, integra un Simulador de Viabilidad (Radar CDMX) para emprendedores, el cual valida datos de negocios frente a fuentes oficiales como el SAT y el DENUE (INEGI).
 
 ## Propuesta de Valor
 
-* **Eficiencia Operativa:** Reduce el tiempo de procesamiento de expedientes de días a segundos.
-* **Transparencia de Razonamiento (XAI):** El sistema explica *cómo y bajo qué criterios* razonó la IA antes de emitir una sugerencia.
-* **Supervisión Humana Obligatoria:** La IA propone, pero jamás ejecuta. El funcionario corrige, edita o rechaza con un clic.
-* **Portal Ciudadano Guiado:** Chat conversacional que detecta el trámite, solicita los documentos correctos y genera folio automáticamente.
+1. Eficiencia Operativa: Reduce el tiempo de procesamiento de expedientes de dias a segundos mediante la automatizacion del analisis documental.
+2. Transparencia de Razonamiento (XAI): El sistema proporciona explicaciones detalladas sobre los criterios utilizados por la IA antes de emitir cualquier sugerencia.
+3. Supervision Humana Obligatoria: La IA propone escenarios y borradores, pero jamas ejecuta acciones definitivas. El funcionario responsable puede corregir, editar o rechazar las sugerencias.
+4. Simulador de Viabilidad de Negocios (Radar CDMX): Permite a los ciudadanos validar la viabilidad de sus negocios mediante la comparacion de sus datos (giro, RFC, ubicacion) con bases de datos oficiales.
 
----
+## Arquitectura y Modulos Implementados
 
-## Módulos Implementados
+### 1. Simulador de Viabilidad (Radar CDMX)
+- Validacion de Identidad Empresarial: Conexion con bases de datos locales y externas para validar RFCs.
+- Analisis de Entorno (DENUE): Consulta de unidades economicas cercanas del mismo giro, utilizando datos de INEGI.
+- Evaluacion de Agentes (LangGraph): Flujos de trabajo de IA que filtran groserias, validan la congruencia del negocio y analizan la viabilidad de apertura basandose en datos capturados.
 
-### Portal Ciudadano
-- **Iniciar trámite** — chat conversacional que detecta el tipo de trámite (aviso de funcionamiento, licencia con alcohol, apoyo FONDESO, etc.), lista los documentos requeridos y procesa el expediente con OCR
-- **Seguimiento** — consulta de estado por folio con línea de tiempo del historial
-- **Consulta rápida** — búsqueda semántica de requisitos, costos y tiempos por tipo de negocio
+### 2. Portal Ciudadano
+- Asistente Conversacional: Chatbot que detecta el tipo de tramite requerido (ej. aviso de funcionamiento, licencia de alcohol), lista los documentos necesarios y extrae informacion mediante OCR.
+- Seguimiento de Tramites: Consulta de estado por folio, visualizando una linea de tiempo interactiva de los hitos del tramite.
 
-### Panel Funcionario
-- **Bandeja de entrada** — inbox con filtros por prioridad/estado, indicador de días hábiles restantes por plazo legal
-- **Detalle de caso** — análisis generado por Saptiva KAL, documentos del expediente con validación OCR, timer de plazo legal, generador de borrador de respuesta oficial
-- **Panel de control (KPIs)** — métricas de solicitudes, tiempo de respuesta, gráficas por tipo de trámite y tabla de riesgo de vencimiento
+### 3. Panel del Funcionario
+- Bandeja de Entrada Inteligente: Filtrado de casos por prioridad y estado, incluyendo indicadores de tiempo restante segun el plazo legal.
+- Detalle y Analisis de Caso: Visualizacion del analisis generado por los modelos de IA, documentos del expediente y generacion automatizada de borradores de respuestas oficiales.
 
----
+## Stack Tecnologico
 
-## Stack Tecnológico
+### Frontend
+- Vite + React (JavaScript/TypeScript)
+- GSAP para animaciones fluidas e interactivas.
+- Tailwind CSS y el Design System de SEDECO para mantener consistencia visual.
 
-### Frontend / App
-* **Next.js 15** (App Router, TypeScript)
-* **Design system SEDECO** — branding CDMX con paleta institucional
-* **GSAP** — animaciones y transiciones
+### Backend
+- FastAPI (Python) para exponer los endpoints principales.
+- LangChain y LangGraph para orquestacion de multiples agentes inteligentes y toma de decisiones.
+- Uvicorn como servidor ASGI para el despliegue del API.
 
-### IA — API Saptiva
-* **Saptiva OCR** — extracción de texto de imágenes y PDFs escaneados
-* **Saptiva Embed** — embeddings para clasificación automática por similitud coseno
-* **Saptiva KAL** — modelo Mistral 24B con contexto México/CDMX para análisis de casos y redacción de respuestas oficiales
+### Modelos de Inteligencia Artificial
+- Modelos LLM (Claude, Groq) para analisis de viabilidad, validacion de congruencia y redaccion de textos.
+- OCR para extraccion de texto de identificaciones y documentos.
 
-### Pipeline de procesamiento
-```
-Documento → OCR (extracción de texto) → Embed (clasificación por categoría) → KAL (análisis + borrador)
-```
+## Requisitos Previos
 
----
+- Node.js (v18 o superior)
+- Python (3.10 o superior)
+- Git
 
-## Instalación y ejecución
+## Instalacion y Configuracion
 
+### 1. Clonar el Repositorio
 ```bash
-cp .env.example .env.local   # agregar SAPTIVA_API_KEY
+git clone https://github.com/KenBryanGuadarramaHerrera/GuIA-EquipoSuptis.git
+cd GuIA-EquipoSuptis
+```
+
+### 2. Configuracion del Frontend
+```bash
+cd frontend
 npm install
-npm run dev                  # http://localhost:3000
+npm run dev
 ```
+El frontend estara disponible en http://localhost:5173
 
-### Variables de entorno
-```
-SAPTIVA_API_KEY=obtener en lab.saptiva.com
-SAPTIVA_BASE_URL=https://api.saptiva.com
-```
+### 3. Configuracion del Backend
+```bash
+# Crear entorno virtual e instalar dependencias
+python -m venv venv
 
----
+# En Windows:
+venv\Scripts\activate
+# En Linux/Mac:
+source venv/bin/activate
 
-## Arquitectura del proyecto
+pip install -r requirements.txt
 
+# Iniciar servidor
+python backend/api.py
 ```
-src/
-├── app/
-│   ├── page.tsx              # SPA — portal ciudadano + panel funcionario
-│   ├── layout.tsx
-│   ├── globals.css           # Design system SEDECO
-│   └── api/process/route.ts  # Pipeline OCR → Embed → KAL
-├── components/platform/
-│   ├── Icons.tsx             # Iconografía y badges
-│   ├── CitizenPortal.tsx     # Portal ciudadano (chat, seguimiento, consulta)
-│   └── AdminPanel.tsx        # Panel funcionario (bandeja, caso, dashboard)
-├── data/
-│   └── sedeco.ts             # Datos tipados: casos, folios, consultas
-└── lib/
-    ├── saptiva.ts            # Cliente API (OCR, embed, KAL)
-    └── categories.ts         # 8 categorías SEDECO para clasificación
-```
+El backend estara disponible en http://localhost:8000
+
+### 4. Variables de Entorno
+Asegurese de configurar los archivos `.env` correspondientes en la raiz del proyecto o en los subdirectorios con las credenciales necesarias (API Keys de Groq, Claude, etc.).
+
+## Estructura de Directorios Principal
+
+- `/frontend/`: Codigo fuente de la interfaz de usuario.
+- `/backend/`: Logica del servidor y endpoints REST en FastAPI.
+- `/nodes/`: Definicion de los agentes de LangGraph y flujos de trabajo de IA.
+- `/src/radar_demo/`: Archivos base para el simulador interactivo de Radar CDMX.
